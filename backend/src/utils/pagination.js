@@ -1,0 +1,12 @@
+import { z } from 'zod';
+
+export const paginationQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+});
+
+export function getPaginationRange(page = 1, limit = 20) {
+  const from = (page - 1) * limit;
+  const to = from + limit - 1;
+  return { from, to, page, limit };
+}
