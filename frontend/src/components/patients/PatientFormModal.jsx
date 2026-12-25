@@ -194,7 +194,7 @@ export function PatientFormModal({ open, onClose, onSubmit, initialPatient = nul
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-[#E8ECF0] pt-4">
+        <div className="flex justify-end gap-2 border-t border-[var(--color-border-subtle)] pt-4">
           <button
             type="button"
             onClick={onClose}

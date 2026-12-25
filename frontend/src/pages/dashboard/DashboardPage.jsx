@@ -27,7 +27,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { CLINICAL_STAFF_ROLES, SCREENING_STATUS_META } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES, SCREENING_STATUS_META } from '../../constants/clinical.js';
 import { useActivePatient } from '../../context/ActivePatientContext.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { systemService } from '../../services/api/systemService.js';
@@ -41,26 +41,68 @@ import {
   LoadingSkeleton,
 } from '../../components/common/StateFeedback.jsx';
 
-const PIE_COLORS = ['#172F46', '#426B80', '#8C6219', '#6D8795', '#4F817A', '#8E3B35'];
+const PIE_COLORS = ['var(--color-primary)', 'var(--color-secondary)', 'var(--color-warning)', 'var(--color-muted)', 'var(--color-positive)', 'var(--color-danger)'];
 
 function StatusDot({ tone = 'disabled' }) {
   const color =
     tone === 'ready'
-      ? 'bg-[#4F817A]'
+      ? 'bg-[var(--color-positive)]'
       : tone === 'warning'
-        ? 'bg-[#8C6219]'
-        : 'bg-[#98A2B3]';
+        ? 'bg-[var(--color-warning)]'
+        : 'bg-[var(--color-placeholder)]';
   return <span className={`h-2 w-2 shrink-0 rounded-full ${color}`} aria-hidden="true" />;
+}
+
+function sliceByLimit(items, limit) {
+  if (limit === 'all') return items;
+  return items.slice(0, Number(limit));
+}
+
+function SectionShowControl({ id, totalCount, visibleCount, value, onChange, viewAllTo = null, viewAllLabel = 'View all' }) {
+  if (totalCount <= 5) return null;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)]/60 px-5 py-2.5 text-xs text-[var(--color-muted)]">
+      <span className="tabular-nums">
+        Showing <strong className="font-semibold text-[var(--color-text-strong)]">{visibleCount}</strong> of{' '}
+        <strong className="font-semibold text-[var(--color-text-strong)]">{totalCount}</strong>
+      </span>
+      <div className="flex items-center gap-3">
+        {value === 'all' && viewAllTo && (
+          <Link to={viewAllTo} className="font-medium text-[var(--color-secondary)] hover:underline">
+            {viewAllLabel}
+          </Link>
+        )}
+        <div className="flex items-center gap-1.5">
+          <label htmlFor={id} className="font-medium text-[var(--color-text)]">
+            Show
+          </label>
+          <select
+            id={id}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            className="h-7 rounded-md border border-[var(--color-border)] bg-white px-2 text-xs font-medium text-[var(--color-text-strong)] focus:border-[var(--color-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-secondary)]/25"
+          >
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function DashboardPage() {
   const { hasAnyRole } = useAuth();
   const { dashboardRefreshVersion } = useActivePatient();
-  const canScreen = hasAnyRole(CLINICAL_STAFF_ROLES);
+  const canScreen = hasAnyRole(SCREENING_ALLOWED_ROLES);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [summary, setSummary] = useState(null);
+  const [predictionsLimit, setPredictionsLimit] = useState('5');
+  const [batchesLimit, setBatchesLimit] = useState('5');
+  const [screeningsLimit, setScreeningsLimit] = useState('5');
 
   const loadDashboard = useCallback(async (signal) => {
     if (!canScreen) {
@@ -112,6 +154,18 @@ export function DashboardPage() {
   const recentScreenings = summary?.recentScreenings || [];
   const recentBatches = summary?.recentBatches || [];
   const latestPredictions = summary?.latestPredictions || [];
+  const visiblePredictions = useMemo(
+    () => sliceByLimit(latestPredictions, predictionsLimit),
+    [latestPredictions, predictionsLimit]
+  );
+  const visibleBatches = useMemo(
+    () => sliceByLimit(recentBatches, batchesLimit),
+    [recentBatches, batchesLimit]
+  );
+  const visibleScreenings = useMemo(
+    () => sliceByLimit(recentScreenings, screeningsLimit),
+    [recentScreenings, screeningsLimit]
+  );
   const aiStatus = summary?.aiStatus || null;
 
   return (
@@ -156,10 +210,10 @@ export function DashboardPage() {
 
       {!canScreen ? (
         <section className="ui-surface space-y-3 p-6">
-          <h2 className="text-sm font-semibold text-[#1D2939]">
+          <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
             Clinical Summary Restricted to Clinical Staff
           </h2>
-          <p className="max-w-2xl text-xs leading-relaxed text-[#667085]">
+          <p className="max-w-2xl text-xs leading-relaxed text-[var(--color-muted)]">
             Aggregate clinical dashboard metrics require a clinician, doctor, or administrator role.
             Use the navigation links below to access the views authorized for your account.
           </p>
@@ -192,14 +246,14 @@ export function DashboardPage() {
           >
             <div className="ui-surface flex flex-col justify-between p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#667085]">Patients</span>
-                <Users className="h-4 w-4 text-[#426B80]" aria-hidden="true" />
+                <span className="text-xs font-medium text-[var(--color-muted)]">Patients</span>
+                <Users className="h-4 w-4 text-[var(--color-secondary)]" aria-hidden="true" />
               </div>
               <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[#1D2939]">
+                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[var(--color-text-strong)]">
                   {counts.totalPatients}
                 </p>
-                <Link to="/patients" className="text-xs font-medium text-[#426B80] hover:underline">
+                <Link to="/patients" className="text-xs font-medium text-[var(--color-secondary)] hover:underline">
                   View directory
                 </Link>
               </div>
@@ -207,14 +261,14 @@ export function DashboardPage() {
 
             <div className="ui-surface flex flex-col justify-between p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#667085]">Screenings</span>
-                <ScanEye className="h-4 w-4 text-[#172F46]" aria-hidden="true" />
+                <span className="text-xs font-medium text-[var(--color-muted)]">Screenings</span>
+                <ScanEye className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
               </div>
               <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[#1D2939]">
+                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[var(--color-text-strong)]">
                   {counts.totalScreenings}
                 </p>
-                <Link to="/history" className="text-xs font-medium text-[#426B80] hover:underline">
+                <Link to="/history" className="text-xs font-medium text-[var(--color-secondary)] hover:underline">
                   Screening history
                 </Link>
               </div>
@@ -222,14 +276,14 @@ export function DashboardPage() {
 
             <div className="ui-surface flex flex-col justify-between p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#667085]">Uploaded Images</span>
-                <ImageIcon className="h-4 w-4 text-[#426B80]" aria-hidden="true" />
+                <span className="text-xs font-medium text-[var(--color-muted)]">Uploaded Images</span>
+                <ImageIcon className="h-4 w-4 text-[var(--color-secondary)]" aria-hidden="true" />
               </div>
               <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[#1D2939]">
+                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[var(--color-text-strong)]">
                   {counts.totalImages}
                 </p>
-                <Link to="/history" className="text-xs font-medium text-[#426B80] hover:underline">
+                <Link to="/history" className="text-xs font-medium text-[var(--color-secondary)] hover:underline">
                   View uploaded records
                 </Link>
               </div>
@@ -237,16 +291,16 @@ export function DashboardPage() {
 
             <div className="ui-surface flex flex-col justify-between p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#667085]">Pending</span>
-                <Clock className="h-4 w-4 text-[#8C6219]" aria-hidden="true" />
+                <span className="text-xs font-medium text-[var(--color-muted)]">Pending</span>
+                <Clock className="h-4 w-4 text-[var(--color-warning)]" aria-hidden="true" />
               </div>
               <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[#1D2939]">
+                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[var(--color-text-strong)]">
                   {counts.pendingScreenings}
                 </p>
                 <Link
                   to="/history?status=created"
-                  className="text-xs font-medium text-[#426B80] hover:underline"
+                  className="text-xs font-medium text-[var(--color-secondary)] hover:underline"
                 >
                   Review queue: {counts.awaitingReviewScreenings}
                 </Link>
@@ -255,14 +309,14 @@ export function DashboardPage() {
 
             <div className="ui-surface flex flex-col justify-between p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#667085]">Completed</span>
-                <CheckCircle2 className="h-4 w-4 text-[#4F817A]" aria-hidden="true" />
+                <span className="text-xs font-medium text-[var(--color-muted)]">Completed</span>
+                <CheckCircle2 className="h-4 w-4 text-[var(--color-positive)]" aria-hidden="true" />
               </div>
               <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[#1D2939]">
+                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[var(--color-text-strong)]">
                   {counts.completedScreenings}
                 </p>
-                <Link to="/reports" className="text-xs font-medium text-[#426B80] hover:underline">
+                <Link to="/reports" className="text-xs font-medium text-[var(--color-secondary)] hover:underline">
                   View reports
                 </Link>
               </div>
@@ -270,16 +324,16 @@ export function DashboardPage() {
 
             <div className="ui-surface flex flex-col justify-between p-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#667085]">Failed</span>
-                <AlertTriangle className="h-4 w-4 text-[#8E3B35]" aria-hidden="true" />
+                <span className="text-xs font-medium text-[var(--color-muted)]">Failed</span>
+                <AlertTriangle className="h-4 w-4 text-[var(--color-danger)]" aria-hidden="true" />
               </div>
               <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[#1D2939]">
+                <p className="text-[26px] font-semibold leading-tight tracking-tight tabular-nums text-[var(--color-text-strong)]">
                   {counts.failedScreenings}
                 </p>
                 <Link
                   to="/history?status=failed"
-                  className="text-xs font-medium text-[#426B80] hover:underline"
+                  className="text-xs font-medium text-[var(--color-secondary)] hover:underline"
                 >
                   View failed runs
                 </Link>
@@ -291,16 +345,16 @@ export function DashboardPage() {
           {aiStatus && (
             <section
               aria-label="Service status summary"
-              className="ui-surface grid grid-cols-1 divide-y divide-[#E8ECF0] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+              className="ui-surface grid grid-cols-1 divide-y divide-[var(--color-border-subtle)] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
             >
               <div className="flex items-start gap-3 px-4 py-3.5">
-                <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-[#172F46]" aria-hidden="true" />
+                <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
                 <div className="min-w-0 text-xs">
                   <div className="flex items-center gap-2">
                     <StatusDot tone={aiStatus.retinalModel?.ready ? 'ready' : 'warning'} />
-                    <p className="font-medium text-[#1D2939]">Retinal Model Service</p>
+                    <p className="font-medium text-[var(--color-text-strong)]">Retinal Model Service</p>
                   </div>
-                  <p className="mt-0.5 truncate text-[#667085]">
+                  <p className="mt-0.5 truncate text-[var(--color-muted)]">
                     {aiStatus.retinalModel?.ready
                       ? `Ready · ${aiStatus.retinalModel.architecture} (${aiStatus.retinalModel.input_size}px)`
                       : 'Offline · Model checkpoint unavailable'}
@@ -310,15 +364,15 @@ export function DashboardPage() {
 
               <Link
                 to="/assistant"
-                className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-[#F8F9FA]"
+                className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--color-surface-subtle)]"
               >
-                <Bot className="mt-0.5 h-4 w-4 shrink-0 text-[#426B80]" aria-hidden="true" />
+                <Bot className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-secondary)]" aria-hidden="true" />
                 <div className="min-w-0 text-xs">
                   <div className="flex items-center gap-2">
                     <StatusDot tone={aiStatus.llm?.reachable ? 'ready' : 'warning'} />
-                    <p className="font-medium text-[#1D2939]">AI Assistant</p>
+                    <p className="font-medium text-[var(--color-text-strong)]">AI Assistant</p>
                   </div>
-                  <p className="mt-0.5 truncate text-[#667085]">
+                  <p className="mt-0.5 truncate text-[var(--color-muted)]">
                     {aiStatus.llm?.reachable
                       ? `Ready · ${aiStatus.llm.configuredModel} — Open chat`
                       : `Offline · ${aiStatus.llm?.configuredModel || 'Service unavailable'}`}
@@ -327,7 +381,7 @@ export function DashboardPage() {
               </Link>
 
               <div className="flex items-start gap-3 px-4 py-3.5">
-                <Database className="mt-0.5 h-4 w-4 shrink-0 text-[#667085]" aria-hidden="true" />
+                <Database className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-muted)]" aria-hidden="true" />
                 <div className="min-w-0 text-xs">
                   <div className="flex items-center gap-2">
                     <StatusDot
@@ -339,9 +393,9 @@ export function DashboardPage() {
                           : 'disabled'
                       }
                     />
-                    <p className="font-medium text-[#1D2939]">Knowledge Retrieval</p>
+                    <p className="font-medium text-[var(--color-text-strong)]">Knowledge Retrieval</p>
                   </div>
-                  <p className="mt-0.5 truncate text-[#667085]">
+                  <p className="mt-0.5 truncate text-[var(--color-muted)]">
                     {aiStatus.rag?.enabled
                       ? aiStatus.rag.available
                         ? 'Ready · Connected'
@@ -356,8 +410,8 @@ export function DashboardPage() {
           {/* Charts */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section className="ui-surface p-5 lg:col-span-2">
-              <h2 className="text-sm font-semibold text-[#1D2939]">Screening Activity Over Time</h2>
-              <p className="mt-0.5 text-xs text-[#667085]">
+              <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">Screening Activity Over Time</h2>
+              <p className="mt-0.5 text-xs text-[var(--color-muted)]">
                 Daily screening sessions recorded in the database.
               </p>
               {trendByDate.length === 0 ? (
@@ -372,12 +426,12 @@ export function DashboardPage() {
                 <div className="mt-4 h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={trendByDate}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E8ECF0" />
-                      <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#667085' }} />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#667085' }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border-subtle)" />
+                      <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'var(--color-muted)' }} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--color-muted)' }} />
                       <Tooltip
                         contentStyle={{
-                          borderColor: '#D8DEE5',
+                          borderColor: 'var(--color-border)',
                           borderRadius: '8px',
                           fontSize: '12px',
                         }}
@@ -385,8 +439,8 @@ export function DashboardPage() {
                       <Area
                         type="monotone"
                         dataKey="screenings"
-                        stroke="#172F46"
-                        fill="#426B80"
+                        stroke="var(--color-primary)"
+                        fill="var(--color-secondary)"
                         fillOpacity={0.14}
                         strokeWidth={2}
                       />
@@ -397,8 +451,8 @@ export function DashboardPage() {
             </section>
 
             <section className="ui-surface p-5">
-              <h2 className="text-sm font-semibold text-[#1D2939]">Screening Status Distribution</h2>
-              <p className="mt-0.5 text-xs text-[#667085]">Current workflow stage breakdown.</p>
+              <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">Screening Status Distribution</h2>
+              <p className="mt-0.5 text-xs text-[var(--color-muted)]">Current workflow stage breakdown.</p>
               {statusDistribution.length === 0 ? (
                 <div className="py-10">
                   <EmptyState
@@ -428,7 +482,7 @@ export function DashboardPage() {
                         </Pie>
                         <Tooltip
                           contentStyle={{
-                            borderColor: '#D8DEE5',
+                            borderColor: 'var(--color-border)',
                             borderRadius: '8px',
                             fontSize: '12px',
                           }}
@@ -436,10 +490,10 @@ export function DashboardPage() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="mt-3 space-y-2 border-t border-[#E8ECF0] pt-3">
+                  <div className="mt-3 space-y-2 border-t border-[var(--color-border-subtle)] pt-3">
                     {statusDistribution.map((item, idx) => (
                       <div key={item.status} className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-2 text-[#344054]">
+                        <span className="flex items-center gap-2 text-[var(--color-text)]">
                           <span
                             className="h-2.5 w-2.5 rounded-full"
                             style={{ backgroundColor: PIE_COLORS[idx % PIE_COLORS.length] }}
@@ -447,7 +501,7 @@ export function DashboardPage() {
                           />
                           {item.name}
                         </span>
-                        <span className="font-semibold tabular-nums text-[#1D2939]">
+                        <span className="font-semibold tabular-nums text-[var(--color-text-strong)]">
                           {item.value}
                         </span>
                       </div>
@@ -461,9 +515,9 @@ export function DashboardPage() {
           {/* Latest Predictions & Recent Batches */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section className="ui-surface overflow-hidden">
-              <div className="flex items-center justify-between border-b border-[#E8ECF0] px-5 py-3.5">
-                <h2 className="text-sm font-semibold text-[#1D2939]">Latest Screening Predictions</h2>
-                <Link to="/history" className="text-xs font-medium text-[#426B80] hover:underline">
+              <div className="flex items-center justify-between border-b border-[var(--color-border-subtle)] px-5 py-3.5">
+                <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">Latest Screening Predictions</h2>
+                <Link to="/history" className="text-xs font-medium text-[var(--color-secondary)] hover:underline">
                   All screenings
                 </Link>
               </div>
@@ -476,48 +530,59 @@ export function DashboardPage() {
                   />
                 </div>
               ) : (
-                <div className="divide-y divide-[#E8ECF0] text-xs">
-                  {latestPredictions.map((pred) => (
-                    <div
-                      key={pred.id}
-                      className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[#F8F9FA]"
-                    >
-                      <div className="min-w-0">
-                        <Link
-                          to={`/patients/${pred.patient_id}`}
-                          className="font-medium text-[#1D2939] hover:text-[#426B80] hover:underline"
-                        >
-                          {pred.patients?.full_name || 'Patient'}
-                        </Link>
-                        <p className="mt-0.5 text-[11px] text-[#667085]">
-                          Eye: <span className="capitalize">{pred.eye_side}</span> ·{' '}
-                          {pred.status === 'completed'
-                            ? `DR ${pred.dr_grade} (${pred.dr_label}) · Glaucoma: ${
-                                pred.glaucoma_detected ? 'Pos' : 'Neg'
-                              } (${formatPercent(pred.glaucoma_probability)})`
-                            : `Status: ${pred.status}`}
-                        </p>
-                      </div>
-                      <Link
-                        to={`/screenings/${pred.screening_session_id}`}
-                        className="shrink-0 font-medium text-[#426B80] hover:underline"
+                <>
+                  <div className="divide-y divide-[var(--color-border-subtle)] text-xs">
+                    {visiblePredictions.map((pred) => (
+                      <div
+                        key={pred.id}
+                        className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[var(--color-surface-subtle)]"
                       >
-                        Open
-                      </Link>
-                    </div>
-                  ))}
-                </div>
+                        <div className="min-w-0">
+                          <Link
+                            to={`/patients/${pred.patient_id}`}
+                            className="font-medium text-[var(--color-text-strong)] hover:text-[var(--color-secondary)] hover:underline"
+                          >
+                            {pred.patients?.full_name || 'Patient'}
+                          </Link>
+                          <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">
+                            Eye: <span className="capitalize">{pred.eye_side}</span> ·{' '}
+                            {pred.status === 'completed'
+                              ? `DR ${pred.dr_grade} (${pred.dr_label}) · Glaucoma: ${
+                                  pred.glaucoma_detected ? 'Pos' : 'Neg'
+                                } (${formatPercent(pred.glaucoma_probability)})`
+                              : `Status: ${pred.status}`}
+                          </p>
+                        </div>
+                        <Link
+                          to={`/screenings/${pred.screening_session_id}`}
+                          className="shrink-0 font-medium text-[var(--color-secondary)] hover:underline"
+                        >
+                          Open
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                  <SectionShowControl
+                    id="dashboard-predictions-limit"
+                    totalCount={latestPredictions.length}
+                    visibleCount={visiblePredictions.length}
+                    value={predictionsLimit}
+                    onChange={setPredictionsLimit}
+                    viewAllTo="/history"
+                    viewAllLabel="View all"
+                  />
+                </>
               )}
             </section>
 
             <section className="ui-surface overflow-hidden">
-              <div className="flex items-center justify-between border-b border-[#E8ECF0] px-5 py-3.5">
-                <h2 className="text-sm font-semibold text-[#1D2939]">
+              <div className="flex items-center justify-between border-b border-[var(--color-border-subtle)] px-5 py-3.5">
+                <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
                   Recent Batch Processing Activities
                 </h2>
                 <Link
                   to="/screenings/batch"
-                  className="text-xs font-medium text-[#426B80] hover:underline"
+                  className="text-xs font-medium text-[var(--color-secondary)] hover:underline"
                 >
                   Batch scanner
                 </Link>
@@ -531,44 +596,55 @@ export function DashboardPage() {
                   />
                 </div>
               ) : (
-                <div className="divide-y divide-[#E8ECF0] text-xs">
-                  {recentBatches.map((batch) => (
-                    <div
-                      key={batch.id}
-                      className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[#F8F9FA]"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate font-medium text-[#1D2939]">{batch.batch_name}</p>
-                        <p className="mt-0.5 text-[11px] tabular-nums text-[#667085]">
-                          {batch.processed_images}/{batch.total_images} processed ·{' '}
-                          {batch.failed_images} failed · {formatDateTime(batch.created_at)}
-                        </p>
-                      </div>
-                      <StatusBadge
-                        tone={
-                          batch.status === 'completed'
-                            ? 'success'
-                            : batch.status === 'partial_failure'
-                              ? 'warning'
-                              : batch.status === 'failed'
-                                ? 'critical'
-                                : 'info'
-                        }
+                <>
+                  <div className="divide-y divide-[var(--color-border-subtle)] text-xs">
+                    {visibleBatches.map((batch) => (
+                      <div
+                        key={batch.id}
+                        className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[var(--color-surface-subtle)]"
                       >
-                        {batch.status}
-                      </StatusBadge>
-                    </div>
-                  ))}
-                </div>
+                        <div className="min-w-0">
+                          <p className="truncate font-medium text-[var(--color-text-strong)]">{batch.batch_name}</p>
+                          <p className="mt-0.5 text-[11px] tabular-nums text-[var(--color-muted)]">
+                            {batch.processed_images}/{batch.total_images} processed ·{' '}
+                            {batch.failed_images} failed · {formatDateTime(batch.created_at)}
+                          </p>
+                        </div>
+                        <StatusBadge
+                          tone={
+                            batch.status === 'completed'
+                              ? 'success'
+                              : batch.status === 'partial_failure'
+                                ? 'warning'
+                                : batch.status === 'failed'
+                                  ? 'critical'
+                                  : 'info'
+                          }
+                        >
+                          {batch.status}
+                        </StatusBadge>
+                      </div>
+                    ))}
+                  </div>
+                  <SectionShowControl
+                    id="dashboard-batches-limit"
+                    totalCount={recentBatches.length}
+                    visibleCount={visibleBatches.length}
+                    value={batchesLimit}
+                    onChange={setBatchesLimit}
+                    viewAllTo="/screenings/batch"
+                    viewAllLabel="View all batches"
+                  />
+                </>
               )}
             </section>
           </div>
 
           {/* Recent Screenings Table */}
           <section className="ui-surface overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#E8ECF0] px-5 py-3.5">
-              <h2 className="text-sm font-semibold text-[#1D2939]">Recent Screening Sessions</h2>
-              <Link to="/history" className="text-xs font-medium text-[#426B80] hover:underline">
+            <div className="flex items-center justify-between border-b border-[var(--color-border-subtle)] px-5 py-3.5">
+              <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">Recent Screening Sessions</h2>
+              <Link to="/history" className="text-xs font-medium text-[var(--color-secondary)] hover:underline">
                 View all
               </Link>
             </div>
@@ -581,59 +657,70 @@ export function DashboardPage() {
                 />
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#E8ECF0]">
-                  <thead className="ui-table-head border-b border-[#E8ECF0]">
-                    <tr>
-                      <th scope="col" className="px-5 py-3 font-semibold">Patient</th>
-                      <th scope="col" className="px-5 py-3 font-semibold">Type</th>
-                      <th scope="col" className="px-5 py-3 font-semibold">Screening Date</th>
-                      <th scope="col" className="px-5 py-3 font-semibold">Status</th>
-                      <th scope="col" className="px-5 py-3 text-right font-semibold">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E8ECF0] bg-white">
-                    {recentScreenings.map((scr) => {
-                      const statusMeta = SCREENING_STATUS_META[scr.status] || {
-                        label: scr.status,
-                        tone: 'neutral',
-                      };
-                      return (
-                        <tr key={scr.id} className="transition-colors hover:bg-[#F8F9FA]">
-                          <td className="ui-table-cell px-5 font-medium text-[#1D2939]">
-                            <Link
-                              to={`/patients/${scr.patient_id}`}
-                              className="hover:text-[#426B80] hover:underline"
-                            >
-                              {scr.patients?.full_name || 'Patient'}
-                            </Link>
-                            <span className="ml-1.5 font-mono text-[11px] font-normal text-[#667085]">
-                              ({scr.patients?.external_patient_code || scr.patient_id.slice(0, 8)})
-                            </span>
-                          </td>
-                          <td className="ui-table-cell px-5 capitalize text-[#344054]">
-                            {scr.screening_type}
-                          </td>
-                          <td className="ui-table-cell px-5 tabular-nums text-[#344054]">
-                            {formatDateTime(scr.screening_date)}
-                          </td>
-                          <td className="ui-table-cell px-5">
-                            <StatusBadge tone={statusMeta.tone}>{statusMeta.label}</StatusBadge>
-                          </td>
-                          <td className="ui-table-cell px-5 text-right">
-                            <Link
-                              to={`/screenings/${scr.id}`}
-                              className="text-xs font-medium text-[#426B80] hover:underline"
-                            >
-                              Open
-                            </Link>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <>
+                <div className="overflow-x-auto">
+                  <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+                    <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
+                      <tr>
+                        <th scope="col" className="px-5 py-3 font-semibold">Patient</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Type</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Screening Date</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Status</th>
+                        <th scope="col" className="px-5 py-3 text-right font-semibold">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
+                      {visibleScreenings.map((scr) => {
+                        const statusMeta = SCREENING_STATUS_META[scr.status] || {
+                          label: scr.status,
+                          tone: 'neutral',
+                        };
+                        return (
+                          <tr key={scr.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
+                            <td className="ui-table-cell px-5 font-medium text-[var(--color-text-strong)]">
+                              <Link
+                                to={`/patients/${scr.patient_id}`}
+                                className="hover:text-[var(--color-secondary)] hover:underline"
+                              >
+                                {scr.patients?.full_name || 'Patient'}
+                              </Link>
+                              <span className="ml-1.5 font-mono text-[11px] font-normal text-[var(--color-muted)]">
+                                ({scr.patients?.external_patient_code || scr.patient_id.slice(0, 8)})
+                              </span>
+                            </td>
+                            <td className="ui-table-cell px-5 capitalize text-[var(--color-text)]">
+                              {scr.screening_type}
+                            </td>
+                            <td className="ui-table-cell px-5 tabular-nums text-[var(--color-text)]">
+                              {formatDateTime(scr.screening_date)}
+                            </td>
+                            <td className="ui-table-cell px-5">
+                              <StatusBadge tone={statusMeta.tone}>{statusMeta.label}</StatusBadge>
+                            </td>
+                            <td className="ui-table-cell px-5 text-right">
+                              <Link
+                                to={`/screenings/${scr.id}`}
+                                className="text-xs font-medium text-[var(--color-secondary)] hover:underline"
+                              >
+                                Open
+                              </Link>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <SectionShowControl
+                  id="dashboard-screenings-limit"
+                  totalCount={recentScreenings.length}
+                  visibleCount={visibleScreenings.length}
+                  value={screeningsLimit}
+                  onChange={setScreeningsLimit}
+                  viewAllTo={counts.totalScreenings > recentScreenings.length ? '/history' : null}
+                  viewAllLabel={`View all (${counts.totalScreenings})`}
+                />
+              </>
             )}
           </section>
         </>

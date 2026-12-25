@@ -134,7 +134,7 @@ export function PatientsPage() {
       <div className="ui-surface flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8A96A3]"
+            className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-muted)]"
             aria-hidden="true"
           />
           <input
@@ -203,8 +203,8 @@ export function PatientsPage() {
       ) : (
         <section className="ui-surface overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E8ECF0]">
-              <thead className="ui-table-head border-b border-[#E8ECF0]">
+            <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+              <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Patient Code</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Full Name</th>
@@ -215,27 +215,27 @@ export function PatientsPage() {
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8ECF0] bg-white">
+              <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                 {sortedPatients.map((pat) => {
                   const age = calculateAge(pat.date_of_birth);
                   const isSelected = activePatient?.id === pat.id;
                   return (
-                    <tr key={pat.id} className="transition-colors hover:bg-[#F8F9FA]">
-                      <td className="ui-table-cell px-5 font-mono text-[11px] font-medium text-[#344054]">
+                    <tr key={pat.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
+                      <td className="ui-table-cell px-5 font-mono text-[11px] font-medium text-[var(--color-text)]">
                         {pat.external_patient_code}
                       </td>
-                      <td className="ui-table-cell px-5 font-medium text-[#1D2939]">
+                      <td className="ui-table-cell px-5 font-medium text-[var(--color-text-strong)]">
                         <Link
                           to={`/patients/${pat.id}`}
-                          className="hover:text-[#426B80] hover:underline"
+                          className="hover:text-[var(--color-secondary)] hover:underline"
                         >
                           {pat.full_name}
                         </Link>
                       </td>
-                      <td className="ui-table-cell px-5 tabular-nums text-[#344054]">
+                      <td className="ui-table-cell px-5 tabular-nums text-[var(--color-text)]">
                         {pat.date_of_birth ? `${age ?? '?'} yrs (${pat.date_of_birth})` : '—'}
                       </td>
-                      <td className="ui-table-cell px-5 capitalize text-[#344054]">
+                      <td className="ui-table-cell px-5 capitalize text-[var(--color-text)]">
                         {(pat.sex_at_birth || 'unknown').replace(/_/g, ' ')}
                       </td>
                       <td className="ui-table-cell px-5">
@@ -248,7 +248,7 @@ export function PatientsPage() {
                           )}
                         </div>
                       </td>
-                      <td className="ui-table-cell px-5 tabular-nums text-[#667085]">
+                      <td className="ui-table-cell px-5 tabular-nums text-[var(--color-muted)]">
                         {formatDate(pat.created_at)}
                       </td>
                       <td className="ui-table-cell px-5 text-right">
@@ -258,8 +258,8 @@ export function PatientsPage() {
                             onClick={() => setActivePatient(pat)}
                             className={`text-xs ${
                               isSelected
-                                ? 'font-semibold text-[#4F817A]'
-                                : 'font-medium text-[#667085] hover:text-[#1D2939]'
+                                ? 'font-semibold text-[var(--color-positive)]'
+                                : 'font-medium text-[var(--color-muted)] hover:text-[var(--color-text-strong)]'
                             }`}
                           >
                             {isSelected ? 'Selected' : 'Select'}
@@ -267,7 +267,7 @@ export function PatientsPage() {
                           <Link
                             to={`/patients/${pat.id}`}
                             onClick={() => setActivePatient(pat)}
-                            className="text-xs font-medium text-[#426B80] hover:underline"
+                            className="text-xs font-medium text-[var(--color-secondary)] hover:underline"
                           >
                             Profile
                           </Link>
@@ -277,7 +277,7 @@ export function PatientsPage() {
                               onClick={() => handleDelete(pat)}
                               aria-label={`Request deletion for ${pat.full_name}`}
                               title="Request deletion (locks record read-only)"
-                              className="text-[#8A96A3] transition-colors hover:text-[#8E3B35]"
+                              className="text-[var(--color-muted)] transition-colors hover:text-[var(--color-danger)]"
                             >
                               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             </button>

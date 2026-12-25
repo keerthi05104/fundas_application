@@ -1,0 +1,17 @@
+# Ignore large raw datasets, preprocessed caches, model weights, and run artifacts
+datasets/raw/
+datasets/cache/
+runs/
+*.pth
+*.pt
+*.onnx
+*.zip
+*.tar.gz
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.bmp
+__pycache__/
+*.py[cod]

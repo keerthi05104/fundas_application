@@ -3,20 +3,20 @@ import { useNotifications } from '../../context/NotificationContext.jsx';
 
 const STYLE_BY_TONE = {
   success: {
-    box: 'border-[#CADBD6] bg-white text-[#344054]',
-    icon: <CheckCircle2 className="h-4 w-4 text-[#4F817A]" />,
+    box: 'border-[var(--color-positive)]/35 bg-white text-[var(--color-text)]',
+    icon: <CheckCircle2 className="h-4 w-4 text-[var(--color-positive)]" />,
   },
   error: {
-    box: 'border-rose-200 bg-white text-[#344054]',
+    box: 'border-rose-200 bg-white text-[var(--color-text)]',
     icon: <AlertCircle className="h-4 w-4 text-rose-700" />,
   },
   warning: {
-    box: 'border-amber-200 bg-white text-[#344054]',
+    box: 'border-amber-200 bg-white text-[var(--color-text)]',
     icon: <AlertCircle className="h-4 w-4 text-amber-700" />,
   },
   info: {
-    box: 'border-[#D3DFE6] bg-white text-[#344054]',
-    icon: <Info className="h-4 w-4 text-[#426B80]" />,
+    box: 'border-[var(--color-secondary)]/25 bg-white text-[var(--color-text)]',
+    icon: <Info className="h-4 w-4 text-[var(--color-secondary)]" />,
   },
 };
 
@@ -38,16 +38,16 @@ export function NotificationStack() {
           >
             <div className="mt-0.5 shrink-0">{style.icon}</div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-slate-900">{item.title}</p>
+              <p className="text-xs font-semibold text-[var(--color-text-strong)]">{item.title}</p>
               {item.message && (
-                <p className="mt-0.5 text-xs text-slate-600">{item.message}</p>
+                <p className="mt-0.5 text-xs text-[var(--color-muted)]">{item.message}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismiss(item.id)}
               aria-label="Dismiss notification"
-              className="rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              className="rounded p-0.5 text-[var(--color-muted)] hover:bg-[var(--color-bg)] hover:text-[var(--color-text-strong)]"
             >
               <X className="h-3.5 w-3.5" />
             </button>

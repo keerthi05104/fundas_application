@@ -28,7 +28,7 @@ function resolveDefaultAudience(roles = [], requestedAudience = 'clinician') {
   const hasClinicalOrResearch = roles.some((r) =>
     [USER_ROLES.CLINICIAN, USER_ROLES.DOCTOR, USER_ROLES.ADMIN, USER_ROLES.RESEARCHER].includes(r)
   );
-  if (!hasClinicalOrResearch && roles.includes(USER_ROLES.PATIENT)) {
+  if (!hasClinicalOrResearch && roles.includes(USER_ROLES.UNAUTHORIZED_USER)) {
     return 'patient';
   }
   return requestedAudience || 'clinician';

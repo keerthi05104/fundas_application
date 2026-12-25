@@ -88,8 +88,8 @@ export function ResetPasswordPage() {
             </button>
           </form>
 
-          <p className="border-t border-[#E8ECF0] pt-4 text-center text-xs text-[#667085]">
-            <Link to="/login" className="font-medium text-[#426B80] hover:text-[#172F46] hover:underline">
+          <p className="border-t border-[var(--color-border-subtle)] pt-4 text-center text-xs text-[var(--color-muted)]">
+            <Link to="/login" className="font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:underline">
               Back to Sign In
             </Link>
           </p>

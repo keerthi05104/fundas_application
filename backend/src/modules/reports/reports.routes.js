@@ -3,7 +3,7 @@ import { authenticate } from '../../middleware/authenticate.js';
 import { authorize } from '../../middleware/authorize.js';
 import { validateBody, validateParams } from '../../middleware/validate.js';
 import { recordAuditLog } from '../../middleware/audit-log.js';
-import { CLINICAL_STAFF_ROLES, USER_ROLES } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES } from '../../constants/clinical.js';
 import { asyncHandler } from '../../utils/async-handler.js';
 import { sendCreated, sendSuccess } from '../../utils/api-response.js';
 import { singleUuidParamSchema } from '../../validators/common.js';
@@ -26,7 +26,7 @@ router.use(authenticate);
 
 router.post(
   '/generate',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateBody(generateReportSchema),
   asyncHandler(async (req, res) => {
     const report = await generateScreeningReport(req.supabase, {
@@ -51,7 +51,7 @@ router.post(
 
 router.get(
   '/batches',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   asyncHandler(async (req, res) => {
     const reports = await getConsolidatedBatchReports(req.supabase);
     return sendSuccess(res, reports);
@@ -60,7 +60,7 @@ router.get(
 
 router.post(
   '/batches/:batchId/generate',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(batchIdParams),
   asyncHandler(async (req, res) => {
     const report = await generateConsolidatedBatchReport(req.supabase, {
@@ -85,7 +85,7 @@ router.post(
 
 router.get(
   '/batches/:batchId/csv',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(batchIdParams),
   asyncHandler(async (req, res) => {
     const { csv, filename } = await exportBatchCsv(
@@ -100,7 +100,7 @@ router.get(
 
 router.get(
   '/batches/:batchId/pdf',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(batchIdParams),
   asyncHandler(async (req, res) => {
     const { buffer, filename } = await exportBatchPdfBuffer(
@@ -115,7 +115,7 @@ router.get(
 
 router.get(
   '/:reportId',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(reportIdParams),
   asyncHandler(async (req, res) => {
     const report = await getReportDetail(
@@ -129,7 +129,7 @@ router.get(
 
 router.get(
   '/:reportId/pdf',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(reportIdParams),
   asyncHandler(async (req, res) => {
     const { buffer, filename } = await getReportPdfBuffer(

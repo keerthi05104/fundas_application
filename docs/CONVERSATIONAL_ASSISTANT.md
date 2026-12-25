@@ -80,7 +80,7 @@ Start services in separate terminals:
 ```powershell
 # 1. Ensure Ollama is running with qwen2.5:3b
 ollama serve
-
+>> .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000                 
 # 2. Backend Express API (port 5000)
 cd backend
 npm run dev

@@ -1,0 +1,144 @@
+{
+  "manifest_path": "C:\\Users\\Keerthi K\\Documents\\linkedin-project\\testing\\FundasImg\\glaucoma-experiments\\datasets\\manifests\\glaucoma_manifest.csv",
+  "total_manifest_rows": 4829,
+  "split_summary": {
+    "locked_internal_test": {
+      "total_rows": 719,
+      "glaucoma_pos": 39,
+      "glaucoma_neg": 441,
+      "glaucoma_null": 239,
+      "unique_patients": 420,
+      "flagged_patient_G_mismatch": 6,
+      "flagged_suspected_glaucoma": 3,
+      "datasets": {
+        "ODIR-5K": 719
+      }
+    },
+    "train": {
+      "total_rows": 3385,
+      "glaucoma_pos": 215,
+      "glaucoma_neg": 3114,
+      "glaucoma_null": 56,
+      "unique_patients": 1959,
+      "flagged_patient_G_mismatch": 30,
+      "flagged_suspected_glaucoma": 7,
+      "datasets": {
+        "ODIR-5K": 3385
+      }
+    },
+    "val": {
+      "total_rows": 725,
+      "glaucoma_pos": 28,
+      "glaucoma_neg": 420,
+      "glaucoma_null": 277,
+      "unique_patients": 420,
+      "flagged_patient_G_mismatch": 5,
+      "flagged_suspected_glaucoma": 0,
+      "datasets": {
+        "ODIR-5K": 725
+      }
+    }
+  },
+  "track_eligibility_parity": {
+    "train": {
+      "eligible_glaucoma_total": 3299,
+      "eligible_pos": 215,
+      "eligible_neg": 3084,
+      "quarantined_rows": 43,
+      "track_a_matches_track_b_glaucoma_ids": true
+    },
+    "val": {
+      "eligible_glaucoma_total": 443,
+      "eligible_pos": 28,
+      "eligible_neg": 415,
+      "quarantined_rows": 7,
+      "track_a_matches_track_b_glaucoma_ids": true
+    },
+    "locked_internal_test": {
+      "eligible_glaucoma_total": 474,
+      "eligible_pos": 39,
+      "eligible_neg": 435,
+      "quarantined_rows": 10,
+      "track_a_matches_track_b_glaucoma_ids": true
+    },
+    "locked_external_test": {
+      "eligible_glaucoma_total": 0,
+      "eligible_pos": 0,
+      "eligible_neg": 0,
+      "quarantined_rows": 0,
+      "track_a_matches_track_b_glaucoma_ids": true
+    }
+  },
+  "patient_overlaps": {
+    "train__val": 0,
+    "train__locked_internal_test": 0,
+    "val__locked_internal_test": 0
+  },
+  "external_isolation_verified": true,
+  "ingestion_metadata": {
+    "REFUGE": {
+      "present": false,
+      "ingested_annotation_files": [],
+      "images_found": 0,
+      "missing_labels": 0
+    },
+    "DRISHTI-GS": {
+      "present": false,
+      "ingested_annotation_files": [],
+      "images_found": 0,
+      "missing_labels": 0
+    }
+  },
+  "duplicate_review": {
+    "exact_duplicate_groups": 0,
+    "exact_duplicate_cross_split_groups": 0,
+    "exact_duplicate_cross_patient_groups": 0,
+    "near_duplicate_method": "interior_60pct_dhash64",
+    "near_duplicate_hamming_threshold": 3,
+    "near_duplicate_flagged_pairs": 36858,
+    "near_duplicate_csv_written": 10000,
+    "near_duplicate_cross_split_pairs": 18381,
+    "near_duplicate_different_patient_pairs": 36853,
+    "policy": "Flagged pairs require human review; never auto-discarded or merged across patients."
+  },
+  "external_datasets_status": {
+    "REFUGE": {
+      "directory": "C:\\Users\\Keerthi K\\Documents\\linkedin-project\\testing\\FundasImg\\glaucoma-experiments\\datasets\\raw\\REFUGE",
+      "present": false,
+      "image_file_count": 0,
+      "expected_role": "official train/val + locked_external_test",
+      "included_in_primary_full_fundus": true,
+      "official_url": "https://refuge.grand-challenge.org/ (account required)"
+    },
+    "DRISHTI-GS": {
+      "directory": "C:\\Users\\Keerthi K\\Documents\\linkedin-project\\testing\\FundasImg\\glaucoma-experiments\\datasets\\raw\\DRISHTI-GS",
+      "present": false,
+      "image_file_count": 0,
+      "expected_role": "locked_external_test",
+      "included_in_primary_full_fundus": true,
+      "official_url": "http://cvit.iiit.ac.in/projects/mip/drishti-gs/mip-dataset2/Home.php (registration required)"
+    },
+    "ORIGA": {
+      "directory": "C:\\Users\\Keerthi K\\Documents\\linkedin-project\\testing\\FundasImg\\glaucoma-experiments\\datasets\\raw\\ORIGA",
+      "present": false,
+      "image_file_count": 0,
+      "expected_role": "pending_license_verification",
+      "included_in_primary_full_fundus": false,
+      "official_url": "Verify provenance/license per mirror before placing in datasets/raw/ORIGA"
+    },
+    "ACRIMA": {
+      "directory": "C:\\Users\\Keerthi K\\Documents\\linkedin-project\\testing\\FundasImg\\glaucoma-experiments\\datasets\\raw\\ACRIMA",
+      "present": false,
+      "image_file_count": 0,
+      "expected_role": "separate_fov_ablation_only (cropped optic disc)",
+      "included_in_primary_full_fundus": false,
+      "official_url": "https://doi.org/10.6084/m9.figshare.7613135 (CC BY 4.0)"
+    }
+  },
+  "notes": [
+    "Existing ODIR test split is marked locked_internal_test (never used for training, calibration, or threshold selection).",
+    "DRISHTI-GS (all images) and REFUGE test are marked locked_external_test.",
+    "ACRIMA is marked separate_fov_ablation_only and excluded from primary full-fundus training.",
+    "External REFUGE and DRISHTI-GS must be downloaded by the user into datasets/raw/ after accepting portal registration/licensing terms."
+  ]
+}

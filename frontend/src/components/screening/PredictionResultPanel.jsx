@@ -81,26 +81,26 @@ export function PredictionResultPanel({ prediction, qualityAssessment = null }) 
         className="ui-surface grid grid-cols-2 gap-3 p-4 text-xs sm:grid-cols-4"
       >
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Eye Examined
           </p>
-          <p className="mt-1 flex items-center gap-1.5 font-semibold capitalize text-[#1D2939]">
-            <Eye className="h-3.5 w-3.5 text-[#426B80]" aria-hidden="true" />
+          <p className="mt-1 flex items-center gap-1.5 font-semibold capitalize text-[var(--color-text-strong)]">
+            <Eye className="h-3.5 w-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
             {prediction.eye_side || 'unknown'}
           </p>
         </div>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Model Version
           </p>
-          <p className="mt-1 flex items-center gap-1.5 truncate font-semibold text-[#1D2939]">
-            <Cpu className="h-3.5 w-3.5 shrink-0 text-[#667085]" aria-hidden="true" />
+          <p className="mt-1 flex items-center gap-1.5 truncate font-semibold text-[var(--color-text-strong)]">
+            <Cpu className="h-3.5 w-3.5 shrink-0 text-[var(--color-muted)]" aria-hidden="true" />
             <span className="truncate">{modelVersionTag}</span>
           </p>
-          {backboneName && <p className="mt-0.5 text-[11px] text-[#667085]">{backboneName}</p>}
+          {backboneName && <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">{backboneName}</p>}
         </div>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Image Quality
           </p>
           <div className="mt-1">
@@ -108,10 +108,10 @@ export function PredictionResultPanel({ prediction, qualityAssessment = null }) 
           </div>
         </div>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Predicted At
           </p>
-          <p className="mt-1 font-medium tabular-nums text-[#1D2939]">
+          <p className="mt-1 font-medium tabular-nums text-[var(--color-text-strong)]">
             {formatDateTime(prediction.predicted_at || prediction.created_at)}
           </p>
         </div>
@@ -124,15 +124,15 @@ export function PredictionResultPanel({ prediction, qualityAssessment = null }) 
           <div>
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
                   Diabetic Retinopathy (5-Class Task)
                 </p>
                 {prediction.dr_supported ? (
-                  <h3 className="mt-1 text-lg font-semibold leading-snug text-[#1D2939]">
+                  <h3 className="mt-1 text-lg font-semibold leading-snug text-[var(--color-text-strong)]">
                     Grade {prediction.dr_grade ?? '—'} — {prediction.dr_label || drMeta.label}
                   </h3>
                 ) : (
-                  <h3 className="mt-1 text-sm font-medium text-[#667085]">
+                  <h3 className="mt-1 text-sm font-medium text-[var(--color-muted)]">
                     Not supported by this model version
                   </h3>
                 )}
@@ -145,29 +145,29 @@ export function PredictionResultPanel({ prediction, qualityAssessment = null }) 
             </div>
 
             {prediction.dr_supported && drProbs.length > 0 && (
-              <div className="mt-4 space-y-2.5 border-t border-[#E8ECF0] pt-4">
-                <p className="text-xs font-medium text-[#344054]">Class Probability Distribution</p>
+              <div className="mt-4 space-y-2.5 border-t border-[var(--color-border-subtle)] pt-4">
+                <p className="text-xs font-medium text-[var(--color-text)]">Class Probability Distribution</p>
                 {drProbs.map((item) => {
                   const pct = Math.max(0, Math.min(100, Number(item.probability) * 100));
                   const isPred = item.is_predicted_class || item.class_index === prediction.dr_grade;
                   return (
                     <div key={item.class_index} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className={isPred ? 'font-semibold text-[#1D2939]' : 'text-[#667085]'}>
+                        <span className={isPred ? 'font-semibold text-[var(--color-text-strong)]' : 'text-[var(--color-muted)]'}>
                           {item.class_label}
                         </span>
                         <span
                           className={`tabular-nums ${
-                            isPred ? 'font-semibold text-[#1D2939]' : 'font-medium text-[#344054]'
+                            isPred ? 'font-semibold text-[var(--color-text-strong)]' : 'font-medium text-[var(--color-text)]'
                           }`}
                         >
                           {pct.toFixed(1)}%
                         </span>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#E8ECF0]">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-border-subtle)]">
                         <div
                           className={`h-full rounded-full ${
-                            isPred ? 'bg-[#172F46]' : 'bg-[#B4BEC8]'
+                            isPred ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-border)]'
                           }`}
                           style={{ width: `${pct}%` }}
                         />
@@ -180,22 +180,22 @@ export function PredictionResultPanel({ prediction, qualityAssessment = null }) 
           </div>
 
           {drUncertainty && (
-            <div className="mt-4 grid grid-cols-3 gap-2 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3 text-[11px]">
+            <div className="mt-4 grid grid-cols-3 gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3 text-[11px]">
               <div>
-                <p className="text-[#667085]">Norm. Entropy</p>
-                <p className="mt-0.5 font-semibold tabular-nums text-[#1D2939]">
+                <p className="text-[var(--color-muted)]">Norm. Entropy</p>
+                <p className="mt-0.5 font-semibold tabular-nums text-[var(--color-text-strong)]">
                   {formatScore(drUncertainty.normalized_entropy)}
                 </p>
               </div>
               <div>
-                <p className="text-[#667085]">Top-2 Margin</p>
-                <p className="mt-0.5 font-semibold tabular-nums text-[#1D2939]">
+                <p className="text-[var(--color-muted)]">Top-2 Margin</p>
+                <p className="mt-0.5 font-semibold tabular-nums text-[var(--color-text-strong)]">
                   {formatScore(drUncertainty.margin_top2)}
                 </p>
               </div>
               <div>
-                <p className="text-[#667085]">Calibrated</p>
-                <p className="mt-0.5 font-semibold text-[#1D2939]">
+                <p className="text-[var(--color-muted)]">Calibrated</p>
+                <p className="mt-0.5 font-semibold text-[var(--color-text-strong)]">
                   {drUncertainty.is_calibrated ? 'Yes' : 'No (Raw Softmax)'}
                 </p>
               </div>
@@ -208,15 +208,15 @@ export function PredictionResultPanel({ prediction, qualityAssessment = null }) 
           <div>
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
                   Glaucoma Screening (Independent Task)
                 </p>
                 {prediction.glaucoma_supported ? (
-                  <h3 className="mt-1 text-lg font-semibold leading-snug text-[#1D2939]">
+                  <h3 className="mt-1 text-lg font-semibold leading-snug text-[var(--color-text-strong)]">
                     {prediction.glaucoma_detected ? 'Screen Positive / Suspect' : 'Screen Negative'}
                   </h3>
                 ) : (
-                  <h3 className="mt-1 text-sm font-medium text-[#667085]">
+                  <h3 className="mt-1 text-sm font-medium text-[var(--color-muted)]">
                     Not supported by this model version
                   </h3>
                 )}
@@ -234,52 +234,52 @@ export function PredictionResultPanel({ prediction, qualityAssessment = null }) 
             </div>
 
             {prediction.glaucoma_supported && (
-              <div className="mt-4 space-y-3 border-t border-[#E8ECF0] pt-4">
+              <div className="mt-4 space-y-3 border-t border-[var(--color-border-subtle)] pt-4">
                 <div className="space-y-1.5">
-                  <div className="flex flex-wrap justify-between gap-1 text-xs text-[#667085]">
+                  <div className="flex flex-wrap justify-between gap-1 text-xs text-[var(--color-muted)]">
                     <span>Glaucoma Sigmoid Probability</span>
-                    <span className="font-semibold tabular-nums text-[#1D2939]">
+                    <span className="font-semibold tabular-nums text-[var(--color-text-strong)]">
                       {formatPercent(prediction.glaucoma_probability)} (Threshold:{' '}
                       {formatPercent(glaucomaThreshold, 0)})
                     </span>
                   </div>
-                  <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#E8ECF0]">
+                  <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-border-subtle)]">
                     <div
                       className={`h-full rounded-full ${
-                        prediction.glaucoma_detected ? 'bg-[#8C6219]' : 'bg-[#426B80]'
+                        prediction.glaucoma_detected ? 'bg-[var(--color-warning)]' : 'bg-[var(--color-secondary)]'
                       }`}
                       style={{ width: `${glaucomaProbPct}%` }}
                     />
                     <span
                       title={`Configured threshold: ${formatPercent(glaucomaThreshold, 0)}`}
                       aria-hidden="true"
-                      className="absolute inset-y-0 w-0.5 bg-[#1D2939]/70"
+                      className="absolute inset-y-0 w-0.5 bg-[var(--color-text-strong)]/70"
                       style={{ left: `${glaucomaThresholdPct}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#667085]">
+                  <p className="text-[11px] text-[var(--color-muted)]">
                     Evaluated independently from diabetic retinopathy. A negative glaucoma screen
                     does not indicate an overall normal eye exam.
                   </p>
                 </div>
 
                 {glUncertainty && (
-                  <div className="grid grid-cols-3 gap-2 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3 text-[11px]">
+                  <div className="grid grid-cols-3 gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3 text-[11px]">
                     <div>
-                      <p className="text-[#667085]">Binary Entropy</p>
-                      <p className="mt-0.5 font-semibold tabular-nums text-[#1D2939]">
+                      <p className="text-[var(--color-muted)]">Binary Entropy</p>
+                      <p className="mt-0.5 font-semibold tabular-nums text-[var(--color-text-strong)]">
                         {formatScore(glUncertainty.normalized_entropy)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[#667085]">Threshold Margin</p>
-                      <p className="mt-0.5 font-semibold tabular-nums text-[#1D2939]">
+                      <p className="text-[var(--color-muted)]">Threshold Margin</p>
+                      <p className="mt-0.5 font-semibold tabular-nums text-[var(--color-text-strong)]">
                         {formatScore(glUncertainty.margin_from_threshold ?? glUncertainty.margin_top2)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[#667085]">Calibrated</p>
-                      <p className="mt-0.5 font-semibold text-[#1D2939]">
+                      <p className="text-[var(--color-muted)]">Calibrated</p>
+                      <p className="mt-0.5 font-semibold text-[var(--color-text-strong)]">
                         {glUncertainty.is_calibrated ? 'Yes' : 'No (Raw Sigmoid)'}
                       </p>
                     </div>
@@ -289,8 +289,8 @@ export function PredictionResultPanel({ prediction, qualityAssessment = null }) 
             )}
           </div>
 
-          <div className="mt-4 flex items-start gap-2 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3 text-[11px] leading-relaxed text-[#667085]">
-            <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#667085]" aria-hidden="true" />
+          <div className="mt-4 flex items-start gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3 text-[11px] leading-relaxed text-[var(--color-muted)]">
+            <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-muted)]" aria-hidden="true" />
             <span>{CLINICAL_DISCLAIMERS.GLAUCOMA}</span>
           </div>
         </section>

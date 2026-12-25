@@ -25,8 +25,8 @@ export function ReferralSupportCard({ referral }) {
     <section className="ui-surface space-y-3.5 p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-[#426B80]" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-[#1D2939]">Clinical Referral Support</h3>
+          <ShieldCheck className="h-4 w-4 text-[var(--color-secondary)]" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[var(--color-text-strong)]">Clinical Referral Support</h3>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge tone={meta.tone}>{meta.label}</StatusBadge>
@@ -35,7 +35,7 @@ export function ReferralSupportCard({ referral }) {
       </div>
 
       {reasons.length > 0 && (
-        <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-[#344054]">
+        <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-[var(--color-text)]">
           {reasons.map((reason, idx) => (
             <li key={idx}>{reason}</li>
           ))}
@@ -43,12 +43,12 @@ export function ReferralSupportCard({ referral }) {
       )}
 
       {rules.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-[#E8ECF0] pt-3">
-          <span className="text-[11px] font-medium text-[#667085]">Triggered rules:</span>
+        <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--color-border-subtle)] pt-3">
+          <span className="text-[11px] font-medium text-[var(--color-muted)]">Triggered rules:</span>
           {rules.map((rule) => (
             <span
               key={rule}
-              className="rounded border border-[#E8ECF0] bg-[#F8F9FA] px-1.5 py-0.5 font-mono text-[10px] text-[#344054]"
+              className="rounded border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--color-text)]"
             >
               {rule}
             </span>

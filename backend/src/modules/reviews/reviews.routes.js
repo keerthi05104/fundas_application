@@ -3,7 +3,7 @@ import { authenticate } from '../../middleware/authenticate.js';
 import { authorize } from '../../middleware/authorize.js';
 import { validateBody, validateParams } from '../../middleware/validate.js';
 import { recordAuditLog } from '../../middleware/audit-log.js';
-import { CLINICAL_STAFF_ROLES, USER_ROLES } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES, USER_ROLES } from '../../constants/clinical.js';
 import { asyncHandler } from '../../utils/async-handler.js';
 import { sendCreated, sendSuccess } from '../../utils/api-response.js';
 import { singleUuidParamSchema } from '../../validators/common.js';
@@ -41,7 +41,7 @@ router.post(
 
 router.get(
   '/:reviewId',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(reviewIdParams),
   asyncHandler(async (req, res) => {
     const review = await getDoctorReviewDetail(

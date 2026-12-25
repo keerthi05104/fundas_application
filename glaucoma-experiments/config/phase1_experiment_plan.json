@@ -1,0 +1,109 @@
+{
+  "experiment_phase": "phase1_dataset_and_split_plan",
+  "status": "awaiting_user_approval",
+  "training_started": false,
+  "production_safeguards": {
+    "production_checkpoint_modified": false,
+    "dr_model_modified": false,
+    "fastapi_contracts_modified": false,
+    "production_glaucoma_threshold_unchanged": 0.5,
+    "existing_odir_test_used_for_training": false,
+    "existing_odir_test_used_for_threshold_or_calibration": false
+  },
+  "label_policy": {
+    "positive_value": 1,
+    "negative_value": 0,
+    "uncertain_or_suspected_value": null,
+    "never_relabel_suspected_as_negative": true,
+    "exclude_missing_from_supervised_loss": true
+  },
+  "datasets": [
+    {
+      "key": "ODIR-5K",
+      "role": "existing_base_train_val_and_locked_internal_test",
+      "fov": "full_fundus",
+      "glaucoma_labeled_counts": {
+        "train": { "pos": 215, "neg": 3114, "nan": 56 },
+        "val": { "pos": 28, "neg": 420, "nan": 277 },
+        "test_locked": { "pos": 39, "neg": 441, "nan": 239 }
+      },
+      "patient_id_available": true,
+      "license_note": "Existing local dataset (academic/research benchmark); preserve exact patient-level split."
+    },
+    {
+      "key": "REFUGE",
+      "role": "planned_primary_train_val_addition",
+      "fov": "full_fundus",
+      "total_images": 1200,
+      "official_splits": { "train": 400, "val": 400, "test": 400 },
+      "download_source": "https://refuge.grand-challenge.org/ (account required); mirrors on Figshare/Kaggle",
+      "license_note": "Academic/non-commercial research & benchmarking; Figshare mirrors often CC BY 4.0. Verify license per downloaded release before commercial use.",
+      "patient_id_available": false,
+      "leakage_mitigation": "Preserve official REFUGE split boundaries (train/val/test) + SHA-256 & perceptual hash dedup against ODIR."
+    },
+    {
+      "key": "ORIGA",
+      "role": "planned_secondary_train_val_or_external_benchmark",
+      "fov": "full_fundus",
+      "total_images": 650,
+      "class_counts": { "pos": 168, "neg": 482 },
+      "download_source": "A*STAR historical portal; Kaggle/Figshare community mirrors",
+      "license_note": "Verify exact provenance & license per mirror before use (historical institutional request vs CC BY 4.0/MIT repackaged mirrors).",
+      "patient_id_available": false,
+      "leakage_mitigation": "Assign entire dataset to a single role or stratified split with SHA-256 + perceptual hash dedup; do not split suspected fellow eyes without verification."
+    },
+    {
+      "key": "DRISHTI-GS",
+      "role": "locked_external_test_only",
+      "fov": "full_fundus_onh_centered",
+      "total_images": 101,
+      "class_counts": { "pos": 70, "neg": 31 },
+      "official_splits": { "train": 50, "test": 51 },
+      "download_source": "http://cvit.iiit.ac.in/projects/mip/drishti-gs/mip-dataset2/Home.php (registration required); Kaggle mirror",
+      "license_note": "Non-commercial academic/research & educational use; citation required (Sivaswamy et al., ISBI 2014).",
+      "patient_id_available": false,
+      "leakage_mitigation": "Hold out ENTIRE 101-image dataset as untouched external clinical test (Aravind Eye Hospital cohort)."
+    },
+    {
+      "key": "ACRIMA",
+      "role": "optic_disc_crop_ablation_only_do_not_mix_raw_with_full_fundus",
+      "fov": "cropped_optic_disc",
+      "total_images": 705,
+      "class_counts": { "pos": 396, "neg": 309 },
+      "download_source": "https://doi.org/10.6084/m9.figshare.7613135 (CC BY 4.0); Zenodo/Kaggle mirrors",
+      "license_note": "Creative Commons Attribution 4.0 International (CC BY 4.0).",
+      "patient_id_available": false,
+      "leakage_mitigation": "Excluded from raw full-fundus training because optic-disc cropping creates severe FOV shortcut risk vs full-fundus ODIR/REFUGE. Reserved only for ROI-crop model ablation."
+    }
+  ],
+  "planned_model_tracks": [
+    {
+      "track_id": "track_a_dedicated_glaucoma",
+      "description": "Standalone binary glaucoma classifier (full-fundus 384px/288px + optional ONH-ROI crop branch) evaluated independently from existing DR model.",
+      "checkpoint_selection": "Balanced validation metric combining PR-AUC, ROC-AUC, Sensitivity at >=90% Specificity (or Youden/F1), never DR Macro-F1."
+    },
+    {
+      "track_id": "track_b_multitask_glaucoma_aware",
+      "description": "Controlled comparison using the existing RetinalMultiTaskModel(efficientnet_b0) architecture in this isolated directory with glaucoma-aware checkpoint selection, tuned pos_weight/focal loss, and early stopping.",
+      "checkpoint_selection": "Composite validation score using DR Macro-F1 + Glaucoma PR-AUC + Glaucoma ROC-AUC."
+    }
+  ],
+  "calibration_plan": {
+    "methods": ["temperature_scaling", "platt_scaling"],
+    "fit_split": "validation_only",
+    "metrics": ["ece", "brier_score", "nll", "reliability_diagram"],
+    "separate_from_classification_metrics": true
+  },
+  "required_evaluation_metrics": [
+    "confusion_matrix",
+    "sensitivity_recall",
+    "specificity",
+    "precision",
+    "f1_score",
+    "roc_auc",
+    "pr_auc",
+    "false_negative_rate",
+    "per_dataset_breakdown",
+    "false_negative_case_list"
+  ]
+}

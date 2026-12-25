@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Download, FileText, Layers, Loader2 } from 'lucide-react';
-import { CLINICAL_STAFF_ROLES } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES } from '../../constants/clinical.js';
 import { useActivePatient } from '../../context/ActivePatientContext.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useNotifications } from '../../context/NotificationContext.jsx';
@@ -31,7 +31,7 @@ export function ReportsPage() {
   const { hasAnyRole } = useAuth();
   const { activePatient } = useActivePatient();
   const { notify } = useNotifications();
-  const canManageBatches = hasAnyRole(CLINICAL_STAFF_ROLES);
+  const canManageBatches = hasAnyRole(SCREENING_ALLOWED_ROLES);
 
   const [reportTab, setReportTab] = useState('individual'); // individual | batch
   const [patients, setPatients] = useState([]);
@@ -179,7 +179,7 @@ export function ReportsPage() {
           <div
             role="tablist"
             aria-label="Report scope"
-            className="inline-flex rounded-lg border border-[#D8DEE5] bg-white p-1 text-xs"
+            className="inline-flex rounded-lg border border-[var(--color-border)] bg-white p-1 text-xs"
           >
             <button
               type="button"
@@ -188,8 +188,8 @@ export function ReportsPage() {
               onClick={() => setReportTab('individual')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition-colors ${
                 reportTab === 'individual'
-                  ? 'bg-[#172F46] text-white'
-                  : 'text-[#667085] hover:bg-[#F7F9FA] hover:text-[#1D2939]'
+                  ? 'bg-[var(--color-primary)] text-white'
+                  : 'text-[var(--color-muted)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-strong)]'
               }`}
             >
               <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -203,8 +203,8 @@ export function ReportsPage() {
                 onClick={() => setReportTab('batch')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition-colors ${
                   reportTab === 'batch'
-                    ? 'bg-[#172F46] text-white'
-                    : 'text-[#667085] hover:bg-[#F7F9FA] hover:text-[#1D2939]'
+                    ? 'bg-[var(--color-primary)] text-white'
+                    : 'text-[var(--color-muted)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-strong)]'
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -220,7 +220,7 @@ export function ReportsPage() {
       {reportTab === 'batch' && !reportId && (
         <div className="space-y-6">
           <section className="ui-surface overflow-hidden">
-            <div className="border-b border-[#E8ECF0] px-5 py-3.5 text-sm font-semibold text-[#1D2939]">
+            <div className="border-b border-[var(--color-border-subtle)] px-5 py-3.5 text-sm font-semibold text-[var(--color-text-strong)]">
               Screening Batches — Consolidated CSV / PDF Export
             </div>
             {loadingBatches ? (
@@ -237,8 +237,8 @@ export function ReportsPage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#E8ECF0]">
-                  <thead className="ui-table-head border-b border-[#E8ECF0]">
+                <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+                  <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                     <tr>
                       <th scope="col" className="px-5 py-3 font-semibold">Batch Name / ID</th>
                       <th scope="col" className="px-5 py-3 font-semibold">Date</th>
@@ -247,17 +247,17 @@ export function ReportsPage() {
                       <th scope="col" className="px-5 py-3 text-right font-semibold">Exports</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E8ECF0] bg-white">
+                  <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                     {batches.map((b) => (
-                      <tr key={b.id} className="transition-colors hover:bg-[#F8F9FA]">
+                      <tr key={b.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
                         <td className="ui-table-cell px-5">
-                          <p className="font-medium text-[#1D2939]">{b.batch_name}</p>
-                          <p className="font-mono text-[11px] text-[#667085]">{b.id}</p>
+                          <p className="font-medium text-[var(--color-text-strong)]">{b.batch_name}</p>
+                          <p className="font-mono text-[11px] text-[var(--color-muted)]">{b.id}</p>
                         </td>
-                        <td className="ui-table-cell px-5 tabular-nums text-[#344054]">
+                        <td className="ui-table-cell px-5 tabular-nums text-[var(--color-text)]">
                           {formatDateTime(b.created_at)}
                         </td>
-                        <td className="ui-table-cell px-5 tabular-nums text-[#344054]">
+                        <td className="ui-table-cell px-5 tabular-nums text-[var(--color-text)]">
                           {b.processed_images}/{b.total_images} completed · {b.failed_images} failed
                         </td>
                         <td className="ui-table-cell px-5">
@@ -278,21 +278,21 @@ export function ReportsPage() {
                             <button
                               type="button"
                               onClick={() => handleExportBatchCsv(b.id)}
-                              className="font-medium text-[#426B80] hover:underline"
+                              className="font-medium text-[var(--color-secondary)] hover:underline"
                             >
                               CSV
                             </button>
                             <button
                               type="button"
                               onClick={() => handleExportBatchPdf(b.id)}
-                              className="font-medium text-[#426B80] hover:underline"
+                              className="font-medium text-[var(--color-secondary)] hover:underline"
                             >
                               PDF
                             </button>
                             <button
                               type="button"
                               onClick={() => handleGenerateConsolidatedBatchReport(b.id)}
-                              className="font-medium text-[#172F46] hover:underline"
+                              className="font-medium text-[var(--color-primary)] hover:underline"
                             >
                               Save &amp; View
                             </button>
@@ -308,18 +308,18 @@ export function ReportsPage() {
 
           {batchReports.length > 0 && (
             <section className="ui-surface overflow-hidden">
-              <div className="border-b border-[#E8ECF0] px-5 py-3.5 text-sm font-semibold text-[#1D2939]">
+              <div className="border-b border-[var(--color-border-subtle)] px-5 py-3.5 text-sm font-semibold text-[var(--color-text-strong)]">
                 Saved Consolidated Batch Reports
               </div>
-              <div className="divide-y divide-[#E8ECF0] text-xs">
+              <div className="divide-y divide-[var(--color-border-subtle)] text-xs">
                 {batchReports.map((rep) => (
                   <div
                     key={rep.id}
-                    className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[#F8F9FA]"
+                    className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[var(--color-surface-subtle)]"
                   >
                     <div>
-                      <p className="font-semibold text-[#1D2939]">{rep.report_number}</p>
-                      <p className="mt-0.5 tabular-nums text-[11px] text-[#667085]">
+                      <p className="font-semibold text-[var(--color-text-strong)]">{rep.report_number}</p>
+                      <p className="mt-0.5 tabular-nums text-[11px] text-[var(--color-muted)]">
                         Batch: {rep.report_payload?.batchName || rep.batch_id} · Generated{' '}
                         {formatDateTime(rep.generated_at)}
                       </p>
@@ -327,7 +327,7 @@ export function ReportsPage() {
                     <button
                       type="button"
                       onClick={() => navigate(`/reports/${rep.id}`)}
-                      className="font-medium text-[#426B80] hover:underline"
+                      className="font-medium text-[var(--color-secondary)] hover:underline"
                     >
                       Open Report
                     </button>
@@ -367,11 +367,11 @@ export function ReportsPage() {
                 {loadingList ? (
                   <LoadingSkeleton rows={3} />
                 ) : patientReports.length === 0 ? (
-                  <p className="py-4 text-center text-xs text-[#667085]">
+                  <p className="py-4 text-center text-xs text-[var(--color-muted)]">
                     No individual reports found for this patient.
                   </p>
                 ) : (
-                  <div className="divide-y divide-[#E8ECF0]">
+                  <div className="divide-y divide-[var(--color-border-subtle)]">
                     {patientReports.map((rep) => {
                       const isSelected = rep.id === reportId;
                       return (
@@ -381,12 +381,12 @@ export function ReportsPage() {
                           onClick={() => navigate(`/reports/${rep.id}`)}
                           className={`w-full rounded px-2.5 py-3 text-left text-xs transition-colors ${
                             isSelected
-                              ? 'bg-[#EEF3F6] font-semibold text-[#172F46]'
-                              : 'hover:bg-[#F8F9FA]'
+                              ? 'bg-[var(--color-secondary)]/10 font-semibold text-[var(--color-primary)]'
+                              : 'hover:bg-[var(--color-surface-subtle)]'
                           }`}
                         >
-                          <p className="text-[#1D2939]">{rep.report_number}</p>
-                          <p className="mt-0.5 tabular-nums text-[11px] text-[#667085]">
+                          <p className="text-[var(--color-text-strong)]">{rep.report_number}</p>
+                          <p className="mt-0.5 tabular-nums text-[11px] text-[var(--color-muted)]">
                             {formatDateTime(rep.generated_at)} · {rep.report_format}
                           </p>
                         </button>
@@ -397,7 +397,7 @@ export function ReportsPage() {
               </>
             ) : (
               <div className="space-y-2 text-xs">
-                <p className="font-semibold text-[#1D2939]">Saved Consolidated Batch Reports</p>
+                <p className="font-semibold text-[var(--color-text-strong)]">Saved Consolidated Batch Reports</p>
                 {batchReports.map((rep) => (
                   <button
                     key={rep.id}
@@ -405,12 +405,12 @@ export function ReportsPage() {
                     onClick={() => navigate(`/reports/${rep.id}`)}
                     className={`w-full rounded px-2.5 py-2.5 text-left transition-colors ${
                       rep.id === reportId
-                        ? 'bg-[#EEF3F6] font-semibold text-[#172F46]'
-                        : 'hover:bg-[#F8F9FA]'
+                        ? 'bg-[var(--color-secondary)]/10 font-semibold text-[var(--color-primary)]'
+                        : 'hover:bg-[var(--color-surface-subtle)]'
                     }`}
                   >
-                    <p className="text-[#1D2939]">{rep.report_number}</p>
-                    <p className="mt-0.5 tabular-nums text-[11px] text-[#667085]">
+                    <p className="text-[var(--color-text-strong)]">{rep.report_number}</p>
+                    <p className="mt-0.5 tabular-nums text-[11px] text-[var(--color-muted)]">
                       {formatDateTime(rep.generated_at)}
                     </p>
                   </button>
@@ -431,10 +431,10 @@ export function ReportsPage() {
               <LoadingSkeleton rows={6} />
             ) : !payload ? null : isBatchPayload ? (
               <section className="ui-surface space-y-5 p-6">
-                <div className="flex flex-col gap-3 border-b border-[#E8ECF0] pb-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-b border-[var(--color-border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h2 className="text-lg font-semibold text-[#1D2939]">{payload.reportNumber}</h2>
-                    <p className="mt-0.5 text-xs text-[#667085]">
+                    <h2 className="text-lg font-semibold text-[var(--color-text-strong)]">{payload.reportNumber}</h2>
+                    <p className="mt-0.5 text-xs text-[var(--color-muted)]">
                       Consolidated Batch: {payload.batchName} ({payload.batchId})
                     </p>
                   </div>
@@ -467,9 +467,9 @@ export function ReportsPage() {
                   {payload.disclaimers?.modelPrediction}
                 </ClinicalDisclaimer>
 
-                <div className="overflow-x-auto rounded-lg border border-[#E8ECF0]">
-                  <table className="min-w-full divide-y divide-[#E8ECF0]">
-                    <thead className="ui-table-head border-b border-[#E8ECF0]">
+                <div className="overflow-x-auto rounded-lg border border-[var(--color-border-subtle)]">
+                  <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+                    <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                       <tr>
                         <th scope="col" className="px-3 py-2.5 font-semibold">Patient</th>
                         <th scope="col" className="px-3 py-2.5 font-semibold">Eye</th>
@@ -479,14 +479,14 @@ export function ReportsPage() {
                         <th scope="col" className="px-3 py-2.5 font-semibold">Date</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8ECF0] bg-white">
+                    <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                       {(payload.items || []).map((row, idx) => (
-                        <tr key={row.imageId || idx} className="transition-colors hover:bg-[#F8F9FA]">
+                        <tr key={row.imageId || idx} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
                           <td className="ui-table-cell px-3 py-2.5">
-                            <p className="font-medium text-[#1D2939]">
+                            <p className="font-medium text-[var(--color-text-strong)]">
                               {row.patientCode || row.patientId?.slice(0, 8)}
                             </p>
-                            <p className="font-mono text-[10px] text-[#667085]">
+                            <p className="font-mono text-[10px] text-[var(--color-muted)]">
                               Img: {row.imageId?.slice(0, 8)} · Scr: {row.screeningId?.slice(0, 8)}
                             </p>
                           </td>
@@ -506,7 +506,7 @@ export function ReportsPage() {
                               {row.processingStatus}
                             </StatusBadge>
                           </td>
-                          <td className="ui-table-cell px-3 py-2.5 tabular-nums text-[#667085]">
+                          <td className="ui-table-cell px-3 py-2.5 tabular-nums text-[var(--color-muted)]">
                             {formatDateTime(row.screeningDate)}
                           </td>
                         </tr>
@@ -517,12 +517,12 @@ export function ReportsPage() {
               </section>
             ) : (
               <section className="ui-surface space-y-5 p-6">
-                <div className="flex flex-col gap-3 border-b border-[#E8ECF0] pb-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-b border-[var(--color-border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h2 className="text-lg font-semibold text-[#1D2939]">
+                    <h2 className="text-lg font-semibold text-[var(--color-text-strong)]">
                       {payload.reportNumber}
                     </h2>
-                    <p className="mt-0.5 tabular-nums text-xs text-[#667085]">
+                    <p className="mt-0.5 tabular-nums text-xs text-[var(--color-muted)]">
                       Generated {formatDateTime(payload.generatedAt)}
                     </p>
                   </div>
@@ -555,46 +555,46 @@ export function ReportsPage() {
 
                 <div className="grid grid-cols-2 gap-4 text-xs sm:grid-cols-4">
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
                       Patient
                     </p>
-                    <p className="mt-1 font-semibold text-[#1D2939]">{payload.patient?.fullName}</p>
+                    <p className="mt-1 font-semibold text-[var(--color-text-strong)]">{payload.patient?.fullName}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
                       Patient Code
                     </p>
-                    <p className="mt-1 font-mono font-medium text-[#1D2939]">
+                    <p className="mt-1 font-mono font-medium text-[var(--color-text-strong)]">
                       {payload.patient?.externalPatientCode}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
                       Screening Date
                     </p>
-                    <p className="mt-1 font-medium tabular-nums text-[#1D2939]">
+                    <p className="mt-1 font-medium tabular-nums text-[var(--color-text-strong)]">
                       {formatDateTime(payload.screening?.screeningDate)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
                       Images Examined
                     </p>
-                    <p className="mt-1 font-medium tabular-nums text-[#1D2939]">
+                    <p className="mt-1 font-medium tabular-nums text-[var(--color-text-strong)]">
                       {payload.images?.length || 0}
                     </p>
                   </div>
                 </div>
 
                 {payload.images?.length > 0 && (
-                  <div className="space-y-2 border-t border-[#E8ECF0] pt-4 text-xs">
-                    <h3 className="font-semibold text-[#1D2939]">Retinal Images &amp; Quality</h3>
+                  <div className="space-y-2 border-t border-[var(--color-border-subtle)] pt-4 text-xs">
+                    <h3 className="font-semibold text-[var(--color-text-strong)]">Retinal Images &amp; Quality</h3>
                     {payload.images.map((img) => (
                       <div
                         key={img.id}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] px-3 py-2"
+                        className="flex items-center justify-between gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] px-3 py-2"
                       >
-                        <span className="text-[#344054]">
+                        <span className="text-[var(--color-text)]">
                           Eye: <strong className="capitalize">{img.eyeSide}</strong> ·{' '}
                           {img.originalFilename} ({img.widthPx}×{img.heightPx})
                         </span>
@@ -606,18 +606,18 @@ export function ReportsPage() {
                   </div>
                 )}
 
-                <div className="space-y-2 border-t border-[#E8ECF0] pt-4 text-xs">
-                  <h3 className="font-semibold text-[#1D2939]">Model Predictions</h3>
+                <div className="space-y-2 border-t border-[var(--color-border-subtle)] pt-4 text-xs">
+                  <h3 className="font-semibold text-[var(--color-text-strong)]">Model Predictions</h3>
                   {payload.predictions?.length === 0 ? (
-                    <p className="text-[#667085]">No completed predictions.</p>
+                    <p className="text-[var(--color-muted)]">No completed predictions.</p>
                   ) : (
                     payload.predictions.map((pred) => (
                       <div
                         key={pred.id}
-                        className="space-y-1.5 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3"
+                        className="space-y-1.5 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold capitalize text-[#1D2939]">
+                          <span className="font-semibold capitalize text-[var(--color-text-strong)]">
                             {pred.eyeSide} Eye · {pred.modelVersionTag}
                           </span>
                           {pred.uncertainPrediction && (
@@ -625,13 +625,13 @@ export function ReportsPage() {
                           )}
                         </div>
                         {pred.drSupported && (
-                          <p className="text-[#344054]">
+                          <p className="text-[var(--color-text)]">
                             Diabetic Retinopathy: <strong>Grade {pred.drGrade} — {pred.drLabel}</strong>{' '}
                             (Confidence: {formatPercent(pred.drConfidence)})
                           </p>
                         )}
                         {pred.glaucomaSupported && (
-                          <p className="text-[#344054]">
+                          <p className="text-[var(--color-text)]">
                             Glaucoma Screen:{' '}
                             <strong>{pred.glaucomaDetected ? 'Positive / Suspect' : 'Negative'}</strong>{' '}
                             (Prob: {formatPercent(pred.glaucomaProbability)})
@@ -643,27 +643,27 @@ export function ReportsPage() {
                 </div>
 
                 {payload.aiAnalysis && (
-                  <div className="space-y-2 border-t border-[#E8ECF0] pt-4 text-xs">
-                    <h3 className="font-semibold text-[#1D2939]">
+                  <div className="space-y-2 border-t border-[var(--color-border-subtle)] pt-4 text-xs">
+                    <h3 className="font-semibold text-[var(--color-text-strong)]">
                       AI Explanation ({payload.aiAnalysis.llmModelName})
                     </h3>
-                    <div className="whitespace-pre-wrap rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3 leading-relaxed text-[#344054]">
+                    <div className="whitespace-pre-wrap rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3 leading-relaxed text-[var(--color-text)]">
                       {payload.aiAnalysis.summaryText}
                     </div>
                   </div>
                 )}
 
-                <div className="space-y-2 border-t border-[#E8ECF0] pt-4 text-xs">
-                  <h3 className="font-semibold text-[#1D2939]">
+                <div className="space-y-2 border-t border-[var(--color-border-subtle)] pt-4 text-xs">
+                  <h3 className="font-semibold text-[var(--color-text-strong)]">
                     Doctor Review (Separate from AI Outputs)
                   </h3>
                   {payload.doctorReviews?.length === 0 ? (
-                    <p className="text-[#667085]">Pending qualified clinician review.</p>
+                    <p className="text-[var(--color-muted)]">Pending qualified clinician review.</p>
                   ) : (
                     payload.doctorReviews.map((rev) => (
                       <div
                         key={rev.id}
-                        className="space-y-1 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3 text-[#344054]"
+                        className="space-y-1 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3 text-[var(--color-text)]"
                       >
                         <p>
                           Status: <strong className="capitalize">{rev.reviewStatus}</strong> · Clinician DR Grade:{' '}

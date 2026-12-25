@@ -100,7 +100,7 @@ export function ScreeningHistoryPage() {
       <div className="ui-surface flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8A96A3]"
+            className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-muted)]"
             aria-hidden="true"
           />
           <input
@@ -182,8 +182,8 @@ export function ScreeningHistoryPage() {
       ) : (
         <section className="ui-surface overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E8ECF0]">
-              <thead className="ui-table-head border-b border-[#E8ECF0]">
+            <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+              <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                 <tr>
                   <th scope="col" className="px-5 py-3 font-semibold">Screening Date</th>
                   <th scope="col" className="px-5 py-3 font-semibold">Patient</th>
@@ -193,7 +193,7 @@ export function ScreeningHistoryPage() {
                   <th scope="col" className="px-5 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8ECF0] bg-white">
+              <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                 {visibleScreenings.map((scr) => {
                   const statusMeta = SCREENING_STATUS_META[scr.status] || {
                     label: scr.status,
@@ -207,27 +207,27 @@ export function ScreeningHistoryPage() {
                     .join(' & ');
 
                   return (
-                    <tr key={scr.id} className="transition-colors hover:bg-[#F8F9FA]">
-                      <td className="ui-table-cell px-5 tabular-nums text-[#344054]">
+                    <tr key={scr.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
+                      <td className="ui-table-cell px-5 tabular-nums text-[var(--color-text)]">
                         {formatDateTime(scr.screening_date)}
                       </td>
                       <td className="ui-table-cell px-5">
                         <Link
                           to={`/patients/${scr.patient_id}`}
-                          className="font-medium text-[#1D2939] hover:text-[#426B80] hover:underline"
+                          className="font-medium text-[var(--color-text-strong)] hover:text-[var(--color-secondary)] hover:underline"
                         >
                           {scr.patients?.full_name || scr.patient_id.slice(0, 8)}
                         </Link>
                         {scr.patients?.external_patient_code && (
-                          <span className="ml-1.5 font-mono text-[11px] text-[#667085]">
+                          <span className="ml-1.5 font-mono text-[11px] text-[var(--color-muted)]">
                             ({scr.patients.external_patient_code})
                           </span>
                         )}
                       </td>
-                      <td className="ui-table-cell px-5 capitalize text-[#344054]">
+                      <td className="ui-table-cell px-5 capitalize text-[var(--color-text)]">
                         {scr.screening_type}
                       </td>
-                      <td className="ui-table-cell px-5 text-[#344054]">
+                      <td className="ui-table-cell px-5 text-[var(--color-text)]">
                         {eyeLabels || 'Linked image'}
                       </td>
                       <td className="ui-table-cell px-5">
@@ -236,7 +236,7 @@ export function ScreeningHistoryPage() {
                       <td className="ui-table-cell px-5 text-right">
                         <Link
                           to={`/screenings/${scr.id}`}
-                          className="text-xs font-medium text-[#426B80] hover:underline"
+                          className="text-xs font-medium text-[var(--color-secondary)] hover:underline"
                         >
                           View Details
                         </Link>

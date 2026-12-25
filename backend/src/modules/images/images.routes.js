@@ -4,7 +4,7 @@ import { authorize } from '../../middleware/authorize.js';
 import { createImageUploadMiddleware } from '../../middleware/upload.js';
 import { validateBody, validateParams, validateQuery } from '../../middleware/validate.js';
 import { recordAuditLog } from '../../middleware/audit-log.js';
-import { CLINICAL_STAFF_ROLES, USER_ROLES } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES } from '../../constants/clinical.js';
 import { asyncHandler } from '../../utils/async-handler.js';
 import { sendCreated, sendPaginated, sendSuccess } from '../../utils/api-response.js';
 import { singleUuidParamSchema } from '../../validators/common.js';
@@ -29,7 +29,7 @@ router.use(authenticate);
 
 router.get(
   '/',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateQuery(listImagesQuerySchema),
   asyncHandler(async (req, res) => {
     const { items, total } = await getRetinalImagesList(
@@ -47,7 +47,7 @@ router.get(
 
 router.post(
   '/upload',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   singleUpload,
   validateBody(uploadImageBodySchema),
   asyncHandler(async (req, res) => {
@@ -74,7 +74,7 @@ router.post(
 
 router.get(
   '/:imageId',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(imageIdParams),
   asyncHandler(async (req, res) => {
     const image = await getRetinalImageWithSignedUrl(
@@ -88,7 +88,7 @@ router.get(
 
 router.post(
   '/:imageId/quality',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(imageIdParams),
   validateBody(qualityAssessmentSchema),
   asyncHandler(async (req, res) => {
@@ -103,7 +103,7 @@ router.post(
 
 router.delete(
   '/:imageId',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(imageIdParams),
   asyncHandler(async (req, res) => {
     const deleted = await deleteRetinalImage(req.supabase, req.validatedParams.imageId);

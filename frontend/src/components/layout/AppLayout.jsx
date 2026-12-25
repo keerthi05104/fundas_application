@@ -1,10 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity,
   BarChart3,
   ClipboardCheck,
-  Eye,
   FileText,
   History,
   Layers,
@@ -17,7 +16,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { APP_NAME, CLINICAL_STAFF_ROLES, USER_ROLES } from '../../constants/clinical.js';
+import { APP_NAME, CLINICAL_STAFF_ROLES, SCREENING_ALLOWED_ROLES, USER_ROLES } from '../../constants/clinical.js';
 import { useActivePatient } from '../../context/ActivePatientContext.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { StatusBadge } from '../common/StatusBadge.jsx';
@@ -28,8 +27,8 @@ const NAV_GROUPS = [
     items: [
       { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: null },
       { to: '/patients', label: 'Patients', icon: Users, roles: null },
-      { to: '/screenings/new', label: 'New Screening', icon: ScanEye, roles: CLINICAL_STAFF_ROLES },
-      { to: '/screenings/batch', label: 'Batch Screening', icon: Layers, roles: CLINICAL_STAFF_ROLES },
+      { to: '/screenings/new', label: 'New Screening', icon: ScanEye, roles: SCREENING_ALLOWED_ROLES },
+      { to: '/screenings/batch', label: 'Batch Screening', icon: Layers, roles: SCREENING_ALLOWED_ROLES },
     ],
   },
   {
@@ -63,8 +62,17 @@ const NAV_GROUPS = [
 export function AppLayout() {
   const { profile, user, roles, logout, hasAnyRole } = useAuth();
   const { activePatient, clearActivePatient } = useActivePatient();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!sidebarOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setSidebarOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [sidebarOpen]);
 
   const visibleGroups = NAV_GROUPS.map((group) => ({
     ...group,
@@ -80,21 +88,18 @@ export function AppLayout() {
   const primaryRole = roles[0] || 'unassigned';
 
   const SidebarContent = (
-    <div className="flex h-full flex-col bg-sidebar text-slate-100">
-      <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-700 text-white">
-          <Eye className="h-4 w-4" aria-hidden="true" />
-        </div>
+    <div className="flex h-full flex-col bg-sidebar text-white/95">
+      <div className="border-b border-white/10 px-5 py-4">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold tracking-tight text-white">{APP_NAME}</p>
-          <p className="truncate text-[11px] text-slate-300">Retinal Screening Platform</p>
+          <p className="truncate text-[11px] text-white/75">Retinal Screening Platform</p>
         </div>
       </div>
 
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Main Navigation">
         {visibleGroups.map((group) => (
           <div key={group.label} className="space-y-1">
-            <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-white/60">
               {group.label}
             </p>
             <div className="space-y-0.5">
@@ -104,12 +109,12 @@ export function AppLayout() {
                   <NavLink
                     key={item.to}
                     to={item.to}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => setSidebarOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#7FA9A2] ${
+                      `flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--color-highlight)] ${
                         isActive
-                          ? 'border-l-2 border-teal-600 bg-white/10 pl-[10px] text-white'
-                          : 'text-slate-300 hover:bg-white/8 hover:text-white'
+                          ? 'border-l-2 border-transparent bg-white/10 pl-[10px] text-white'
+                          : 'text-white/75 hover:bg-white/8 hover:text-white'
                       }`
                     }
                   >
@@ -127,16 +132,16 @@ export function AppLayout() {
         <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5">
           <div className="flex items-center justify-between gap-2">
             <p className="truncate text-xs font-medium text-white">{displayName}</p>
-            <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-slate-200">
+            <span className="shrink-0 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white/85">
               {primaryRole}
             </span>
           </div>
-          <p className="mt-0.5 truncate text-[11px] text-slate-300">{user?.email}</p>
+          <p className="mt-0.5 truncate text-[11px] text-white/75">{user?.email}</p>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="mt-3 flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-3 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-teal-600"
+          className="mt-3 flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-3 text-xs font-medium text-white/85 transition-colors hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[var(--color-highlight)]"
         >
           <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
           Sign out
@@ -147,28 +152,31 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen bg-bg">
-      {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 lg:block">{SidebarContent}</aside>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-40 flex lg:hidden" role="dialog" aria-modal="true">
+      {/* Collapsible Navigation Drawer (all screen sizes) */}
+      {sidebarOpen && (
+        <div
+          id="app-sidebar"
+          className="fixed inset-0 z-40 flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+        >
           <div
-            className="fixed inset-0 bg-slate-900/50"
-            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 bg-[var(--color-sidebar)]/50"
+            onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-64 max-w-full">
+          <aside className="relative z-10 h-full w-64 max-w-[85vw] shadow-xl">
             <button
               type="button"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => setSidebarOpen(false)}
               aria-label="Close navigation menu"
-              className="absolute right-3 top-3 rounded-lg p-1.5 text-slate-300 hover:bg-white/10"
+              className="absolute right-3 top-3 rounded-lg p-1.5 text-white/75 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-[var(--color-highlight)]"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
             {SidebarContent}
-          </div>
+          </aside>
         </div>
       )}
 
@@ -178,13 +186,19 @@ export function AppLayout() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-text transition-colors hover:bg-bg lg:hidden"
+              onClick={() => setSidebarOpen((prev) => !prev)}
+              aria-label={sidebarOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={sidebarOpen}
+              aria-controls="app-sidebar"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-text transition-colors hover:bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)]"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              {sidebarOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              )}
             </button>
-            <div className="flex items-center gap-2 text-xs text-[#667085]">
+            <div className="flex items-center gap-2 text-xs text-[var(--color-muted)]">
               <Activity className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
               <span className="font-medium text-text">Clinical Screening Support Workspace</span>
             </div>
@@ -214,7 +228,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="w-full flex-1 px-4 py-6 sm:px-6 lg:px-8">
           <Outlet />
         </main>
       </div>

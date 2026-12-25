@@ -1,0 +1,259 @@
+{
+  "generated_at": "2026-12-22",
+  "policy": "No silent patient record merging; no deletion of originals; no unapproved changes to glaucoma_manifest.csv.",
+  "investigations": [
+    {
+      "pair_id": "cross_split_flagged_3281_right_vs_4480_right",
+      "image_a": {
+        "image_id": "ODIR_train_2249_3281_right",
+        "patient_id": "ODIR:3281",
+        "role": "train",
+        "age": 58,
+        "sex": "Male",
+        "left_keywords": "normal fundus\uff0clens dust",
+        "right_keywords": "normal fundus",
+        "flags": {
+          "N": 1,
+          "D": 0,
+          "G": 0
+        },
+        "glaucoma_label": 0,
+        "dr_grade": 0,
+        "raw_dims": [
+          1936,
+          1296
+        ],
+        "raw_bytes": 84126
+      },
+      "image_b": {
+        "image_id": "ODIR_test_0661_4480_right",
+        "patient_id": "ODIR:4480",
+        "role": "locked_internal_test",
+        "age": 63,
+        "sex": "Female",
+        "left_keywords": "moderate non proliferative retinopathy",
+        "right_keywords": "moderate non proliferative retinopathy",
+        "flags": {
+          "N": 0,
+          "D": 1,
+          "G": 0
+        },
+        "glaucoma_label": null,
+        "dr_grade": 2,
+        "raw_dims": [
+          1936,
+          1296
+        ],
+        "raw_bytes": 85585
+      },
+      "evidence": {
+        "raw_512_mae": 0.027381,
+        "raw_512_rgb_corr": 0.973383,
+        "raw_interior_grad_corr": 0.319979,
+        "raw_max_abs_diff_u8": 160,
+        "raw_pct_identical_pixels": 50.0045,
+        "fellow_eye_3281_left_vs_4480_left_grad_corr": 0.267752,
+        "visual_inspection": "Completely distinct retinal vasculature, optic disc size/cup morphology, FOV framing notch, and central reflex. High RGB correlation is a smooth illumination + identical 1936x1296 black-border template artifact."
+      },
+      "verdict": "DISTINCT_PHOTOGRAPHS_FALSE_POSITIVE",
+      "cross_split_leakage": false,
+      "decision": "KEEP_BOTH_SEPARATE. Zero leakage. 4480_right.jpg also already has glaucoma_label=NULL (eligible_glaucoma_task=False)."
+    },
+    {
+      "pair_id": "exact_pixel_match_2487_left_vs_3185_left",
+      "image_a": {
+        "image_id": "ODIR_test_0273_2487_left",
+        "patient_id": "ODIR:2487",
+        "role": "locked_internal_test",
+        "age": 63,
+        "sex": "Male",
+        "keywords": "normal fundus (OU)",
+        "flags": {
+          "N": 1,
+          "D": 0,
+          "G": 0
+        },
+        "glaucoma_label": 0,
+        "dr_grade": 0,
+        "raw_dims": [
+          2304,
+          1728
+        ],
+        "raw_bytes": 130097
+      },
+      "image_b": {
+        "image_id": "ODIR_test_0454_3185_left",
+        "patient_id": "ODIR:3185",
+        "role": "locked_internal_test",
+        "age": 63,
+        "sex": "Male",
+        "keywords": "normal fundus (OU)",
+        "flags": {
+          "N": 1,
+          "D": 0,
+          "G": 0
+        },
+        "glaucoma_label": 0,
+        "dr_grade": 0,
+        "raw_dims": [
+          2304,
+          1728
+        ],
+        "raw_bytes": 130079
+      },
+      "evidence": {
+        "raw_512_mae": 1e-06,
+        "raw_512_rgb_corr": 1.0,
+        "raw_interior_grad_corr": 0.999996,
+        "raw_mean_abs_diff_u8": 0.000363,
+        "raw_max_abs_diff_u8": 11,
+        "raw_pct_identical_pixels": 99.9555,
+        "visual_inspection": "Visually identical photograph (same haze/lens artifacts, vessels, disc). 18-byte file difference indicates re-encoded/re-saved JPEG under duplicate ODIR patient ID."
+      },
+      "verdict": "TRUE_DUPLICATE_REENCODED_SAME_SPLIT",
+      "cross_split_leakage": false,
+      "decision": "DO_NOT_MERGE_PATIENT_IDS. Both reside in locked_internal_test (no train-test leak). Report both raw eligible count (n=474) and deduplicated unique-eye note (-1 eye if 3185_left excluded at evaluation)."
+    },
+    {
+      "pair_id": "exact_pixel_match_2487_right_vs_3185_right",
+      "image_a": {
+        "image_id": "ODIR_test_0274_2487_right",
+        "patient_id": "ODIR:2487",
+        "role": "locked_internal_test",
+        "age": 63,
+        "sex": "Male",
+        "keywords": "normal fundus (OU)",
+        "flags": {
+          "N": 1,
+          "D": 0,
+          "G": 0
+        },
+        "glaucoma_label": 0,
+        "dr_grade": 0,
+        "raw_dims": [
+          2304,
+          1728
+        ],
+        "raw_bytes": 125949
+      },
+      "image_b": {
+        "image_id": "ODIR_test_0455_3185_right",
+        "patient_id": "ODIR:3185",
+        "role": "locked_internal_test",
+        "age": 63,
+        "sex": "Male",
+        "keywords": "normal fundus (OU)",
+        "flags": {
+          "N": 1,
+          "D": 0,
+          "G": 0
+        },
+        "glaucoma_label": 0,
+        "dr_grade": 0,
+        "raw_dims": [
+          2304,
+          1728
+        ],
+        "raw_bytes": 125943
+      },
+      "evidence": {
+        "raw_512_mae": 5e-06,
+        "raw_512_rgb_corr": 1.0,
+        "raw_interior_grad_corr": 0.999998,
+        "raw_mean_abs_diff_u8": 0.00154,
+        "raw_max_abs_diff_u8": 16,
+        "raw_pct_identical_pixels": 99.8489,
+        "visual_inspection": "Visually identical photograph (same vessels, optic disc, bright inferior artifact). 6-byte file difference indicates re-encoded/re-saved JPEG under duplicate ODIR patient ID."
+      },
+      "verdict": "TRUE_DUPLICATE_REENCODED_SAME_SPLIT",
+      "cross_split_leakage": false,
+      "decision": "DO_NOT_MERGE_PATIENT_IDS. Both reside in locked_internal_test (no train-test leak). Combined with 2487/3185 left eye, OD/OS of 1 normal patient is double-counted in locked_internal_test (474 eligible vs 472 unique eyes)."
+    },
+    {
+      "pair_id": "exact_pixel_match_1864_left_vs_1865_left",
+      "image_a": {
+        "image_id": "ODIR_train_0993_1864_left",
+        "patient_id": "ODIR:1864",
+        "role": "train",
+        "age": 65,
+        "sex": "Male",
+        "left_keywords": "laser spot\uff0cchorioretinal atrophy\uff0cglaucoma",
+        "right_keywords": "laser spot",
+        "flags": {
+          "N": 0,
+          "D": 0,
+          "G": 1,
+          "O": 1
+        },
+        "glaucoma_label": 1,
+        "dr_grade": null,
+        "raw_dims": [
+          2304,
+          1728
+        ],
+        "raw_bytes": 142867
+      },
+      "image_b": {
+        "image_id": "ODIR_train_0994_1865_left",
+        "patient_id": "ODIR:1865",
+        "role": "train",
+        "age": 65,
+        "sex": "Male",
+        "left_keywords": "laser spot\uff0cchorioretinal atrophy\uff0cglaucoma",
+        "right_keywords": "refractive media opacity",
+        "flags": {
+          "N": 0,
+          "D": 0,
+          "G": 1,
+          "O": 1
+        },
+        "glaucoma_label": 1,
+        "dr_grade": null,
+        "raw_dims": [
+          2304,
+          1728
+        ],
+        "raw_bytes": 142866
+      },
+      "evidence": {
+        "raw_512_mae": 0.0,
+        "raw_512_rgb_corr": 1.0,
+        "raw_interior_grad_corr": 1.0,
+        "raw_mean_abs_diff_u8": 0.00011,
+        "raw_max_abs_diff_u8": 4,
+        "raw_pct_identical_pixels": 99.9902,
+        "fellow_eye_note": "1864_right.jpg (laser spot) and 1865_right.jpg (refractive media opacity) are NOT in the cleaned manifest; visually they show matching peripheral laser scars and optic disc with different haze (same patient re-visit/re-capture).",
+        "visual_inspection": "Visually identical photograph (identical atrophy, laser scars, cupped disc). 1-byte file difference indicates re-saved JPEG under duplicate ODIR patient ID."
+      },
+      "verdict": "TRUE_DUPLICATE_REENCODED_SAME_SPLIT",
+      "cross_split_leakage": false,
+      "decision": "DO_NOT_MERGE_PATIENT_IDS. Both reside in train (no train-test leak). Results in 215 eligible positive rows representing 214 unique glaucoma-positive eyes in train. Keep documented for optional single-row exclusion before training approval."
+    }
+  ],
+  "cache_288_verification": [
+    {
+      "pair": "ODIR_train_2249_3281_right vs ODIR_test_0661_4480_right",
+      "cache_288_max_abs_u8": 148,
+      "cache_288_mean_abs_u8": 11.155169,
+      "cache_288_pct_identical_pixels": 16.217
+    },
+    {
+      "pair": "ODIR_test_0273_2487_left vs ODIR_test_0454_3185_left",
+      "cache_288_max_abs_u8": 6,
+      "cache_288_mean_abs_u8": 0.003219,
+      "cache_288_pct_identical_pixels": 99.4334
+    },
+    {
+      "pair": "ODIR_test_0274_2487_right vs ODIR_test_0455_3185_right",
+      "cache_288_max_abs_u8": 5,
+      "cache_288_mean_abs_u8": 0.010895,
+      "cache_288_pct_identical_pixels": 97.9926
+    },
+    {
+      "pair": "ODIR_train_0993_1864_left vs ODIR_train_0994_1865_left",
+      "cache_288_max_abs_u8": 1,
+      "cache_288_mean_abs_u8": 0.000185,
+      "cache_288_pct_identical_pixels": 99.9687
+    }
+  ]
+}

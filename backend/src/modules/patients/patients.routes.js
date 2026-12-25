@@ -3,7 +3,7 @@ import { authenticate } from '../../middleware/authenticate.js';
 import { authorize } from '../../middleware/authorize.js';
 import { validateBody, validateParams, validateQuery } from '../../middleware/validate.js';
 import { recordAuditLog } from '../../middleware/audit-log.js';
-import { CLINICAL_STAFF_ROLES, USER_ROLES } from '../../constants/clinical.js';
+import { CLINICAL_STAFF_ROLES, SCREENING_ALLOWED_ROLES, USER_ROLES } from '../../constants/clinical.js';
 import { asyncHandler } from '../../utils/async-handler.js';
 import { sendCreated, sendPaginated, sendSuccess } from '../../utils/api-response.js';
 import { singleUuidParamSchema, uuidSchema } from '../../validators/common.js';
@@ -48,7 +48,7 @@ const patientAndLinkParams = z.object({
   patientId: uuidSchema,
   linkId: uuidSchema,
 });
-const READ_ALLOWED_ROLES = [...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT];
+const READ_ALLOWED_ROLES = [...SCREENING_ALLOWED_ROLES];
 
 router.use(authenticate);
 
@@ -112,7 +112,7 @@ router.post(
 
 router.post(
   '/',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateBody(createPatientSchema),
   asyncHandler(async (req, res) => {
     const patient = await createPatient(req.supabase, req.user.id, req.validatedBody);

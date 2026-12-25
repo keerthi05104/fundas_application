@@ -151,7 +151,7 @@ export function PatientDetailPage() {
         backLink={
           <Link
             to="/patients"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#426B80] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-secondary)] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Patients
@@ -192,23 +192,23 @@ export function PatientDetailPage() {
         className="ui-surface grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 lg:grid-cols-5"
       >
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Date of Birth / Age
           </p>
-          <p className="mt-1 text-xs font-semibold tabular-nums text-[#1D2939]">
+          <p className="mt-1 text-xs font-semibold tabular-nums text-[var(--color-text-strong)]">
             {patient.date_of_birth ? `${patient.date_of_birth} (${age ?? '?'} yrs)` : '—'}
           </p>
         </div>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Sex at Birth
           </p>
-          <p className="mt-1 text-xs font-semibold capitalize text-[#1D2939]">
+          <p className="mt-1 text-xs font-semibold capitalize text-[var(--color-text-strong)]">
             {(patient.sex_at_birth || 'unknown').replace(/_/g, ' ')}
           </p>
         </div>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Consent Status
           </p>
           <div className="mt-1">
@@ -226,18 +226,18 @@ export function PatientDetailPage() {
           </div>
         </div>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Contact
           </p>
-          <p className="mt-1 truncate text-xs font-medium text-[#1D2939]">
+          <p className="mt-1 truncate text-xs font-medium text-[var(--color-text-strong)]">
             {patient.contact_email || patient.contact_phone || '—'}
           </p>
         </div>
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-muted)]">
             Registered
           </p>
-          <p className="mt-1 text-xs font-medium tabular-nums text-[#1D2939]">
+          <p className="mt-1 text-xs font-medium tabular-nums text-[var(--color-text-strong)]">
             {formatDate(patient.created_at)}
           </p>
         </div>
@@ -245,8 +245,8 @@ export function PatientDetailPage() {
 
       {/* Clinical Context / Medical Metadata */}
       <section className="ui-surface p-5">
-        <h2 className="text-sm font-semibold text-[#1D2939]">Structured Medical Information</h2>
-        <p className="mt-0.5 text-xs text-[#667085]">
+        <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">Structured Medical Information</h2>
+        <p className="mt-0.5 text-xs text-[var(--color-muted)]">
           Optional clinical context (HbA1c, diabetes history, IOP) supplied for screening interpretation.
         </p>
 
@@ -309,7 +309,7 @@ export function PatientDetailPage() {
             <div className="flex flex-col justify-end gap-2 pb-1 text-xs">
               <label
                 htmlFor="med-hypertension"
-                className="inline-flex items-center gap-2 text-[#344054]"
+                className="inline-flex items-center gap-2 text-[var(--color-text)]"
               >
                 <input
                   id="med-hypertension"
@@ -317,13 +317,13 @@ export function PatientDetailPage() {
                   disabled={!canEdit}
                   checked={medForm.hypertension}
                   onChange={(e) => setMedForm((p) => ({ ...p, hypertension: e.target.checked }))}
-                  className="rounded border-[#D8DEE5] accent-[#426B80]"
+                  className="rounded border-[var(--color-border)] accent-[var(--color-secondary)]"
                 />
                 Hypertension
               </label>
               <label
                 htmlFor="med-family-glaucoma"
-                className="inline-flex items-center gap-2 text-[#344054]"
+                className="inline-flex items-center gap-2 text-[var(--color-text)]"
               >
                 <input
                   id="med-family-glaucoma"
@@ -333,7 +333,7 @@ export function PatientDetailPage() {
                   onChange={(e) =>
                     setMedForm((p) => ({ ...p, familyHistoryGlaucoma: e.target.checked }))
                   }
-                  className="rounded border-[#D8DEE5] accent-[#426B80]"
+                  className="rounded border-[var(--color-border)] accent-[var(--color-secondary)]"
                 />
                 Family History of Glaucoma
               </label>
@@ -391,7 +391,7 @@ export function PatientDetailPage() {
           </div>
 
           {canEdit && (
-            <div className="flex justify-end border-t border-[#E8ECF0] pt-4">
+            <div className="flex justify-end border-t border-[var(--color-border-subtle)] pt-4">
               <button
                 type="submit"
                 disabled={savingMed}
@@ -408,12 +408,12 @@ export function PatientDetailPage() {
       {/* Longitudinal Screening Comparison Timeline */}
       <section className="ui-surface space-y-4 p-5">
         <div className="flex items-start gap-2.5">
-          <History className="mt-0.5 h-4 w-4 shrink-0 text-[#426B80]" aria-hidden="true" />
+          <History className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-secondary)]" aria-hidden="true" />
           <div>
-            <h2 className="text-sm font-semibold text-[#1D2939]">
+            <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
               Longitudinal Screening Comparison &amp; History
             </h2>
-            <p className="mt-0.5 text-xs text-[#667085]">
+            <p className="mt-0.5 text-xs text-[var(--color-muted)]">
               Chronological left-eye and right-eye screening comparison across visits.
             </p>
           </div>
@@ -430,9 +430,9 @@ export function PatientDetailPage() {
             description="Start a retinal screening session to build this patient's longitudinal record."
           />
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-[#E8ECF0]">
-            <table className="min-w-full divide-y divide-[#E8ECF0]">
-              <thead className="ui-table-head border-b border-[#E8ECF0]">
+          <div className="overflow-x-auto rounded-lg border border-[var(--color-border-subtle)]">
+            <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+              <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                 <tr>
                   <th scope="col" className="px-4 py-2.5 font-semibold">Date</th>
                   <th scope="col" className="px-4 py-2.5 font-semibold">Status</th>
@@ -441,20 +441,20 @@ export function PatientDetailPage() {
                   <th scope="col" className="px-4 py-2.5 text-right font-semibold">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8ECF0] bg-white">
+              <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                 {timelineRows.map((entry) => {
                   const statusMeta = SCREENING_STATUS_META[entry.status] || {
                     label: entry.status,
                     tone: 'neutral',
                   };
                   const renderEye = (pred) => {
-                    if (!pred) return <span className="text-xs text-[#8A96A3]">Not examined</span>;
+                    if (!pred) return <span className="text-xs text-[var(--color-muted)]">Not examined</span>;
                     return (
                       <div className="space-y-0.5">
-                        <p className="text-xs font-medium text-[#1D2939]">
+                        <p className="text-xs font-medium text-[var(--color-text-strong)]">
                           DR {pred.dr_grade} ({pred.dr_label}) · {formatPercent(pred.dr_confidence)}
                         </p>
-                        <p className="text-[11px] tabular-nums text-[#667085]">
+                        <p className="text-[11px] tabular-nums text-[var(--color-muted)]">
                           Glaucoma: {pred.glaucoma_detected ? 'Positive' : 'Negative'} (
                           {formatPercent(pred.glaucoma_probability)})
                         </p>
@@ -462,8 +462,8 @@ export function PatientDetailPage() {
                     );
                   };
                   return (
-                    <tr key={entry.screeningId} className="transition-colors hover:bg-[#F8F9FA]">
-                      <td className="ui-table-cell tabular-nums text-[#344054]">
+                    <tr key={entry.screeningId} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
+                      <td className="ui-table-cell tabular-nums text-[var(--color-text)]">
                         {formatDateTime(entry.screeningDate)}
                       </td>
                       <td className="ui-table-cell">
@@ -474,7 +474,7 @@ export function PatientDetailPage() {
                       <td className="ui-table-cell text-right">
                         <Link
                           to={`/screenings/${entry.screeningId}`}
-                          className="text-xs font-medium text-[#426B80] hover:underline"
+                          className="text-xs font-medium text-[var(--color-secondary)] hover:underline"
                         >
                           View
                         </Link>
@@ -491,12 +491,12 @@ export function PatientDetailPage() {
       {/* Uploaded Retinal Images & Linked Predictions */}
       <section className="ui-surface space-y-4 p-5">
         <div className="flex items-start gap-2.5">
-          <ImageIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#426B80]" aria-hidden="true" />
+          <ImageIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-secondary)]" aria-hidden="true" />
           <div>
-            <h2 className="text-sm font-semibold text-[#1D2939]">
+            <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
               Uploaded Retinal Images &amp; Predictions ({images.length})
             </h2>
-            <p className="mt-0.5 text-xs text-[#667085]">
+            <p className="mt-0.5 text-xs text-[var(--color-muted)]">
               All fundus images linked to this patient, their quality assessments, and model outputs.
             </p>
           </div>
@@ -518,9 +518,9 @@ export function PatientDetailPage() {
               return (
                 <article
                   key={img.id}
-                  className="overflow-hidden rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] text-xs"
+                  className="overflow-hidden rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] text-xs"
                 >
-                  <div className="flex h-40 items-center justify-center bg-[#101828]">
+                  <div className="flex h-40 items-center justify-center bg-[var(--color-sidebar)]">
                     {img.signedUrl ? (
                       <img
                         src={img.signedUrl}
@@ -528,42 +528,42 @@ export function PatientDetailPage() {
                         className="h-full w-full object-contain"
                       />
                     ) : (
-                      <span className="text-[#98A2B3]">Preview unavailable</span>
+                      <span className="text-white/65">Preview unavailable</span>
                     )}
                   </div>
                   <div className="space-y-1.5 p-3">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="truncate font-semibold text-[#1D2939]">
+                      <p className="truncate font-semibold text-[var(--color-text-strong)]">
                         {img.original_filename}
                       </p>
                       <StatusBadge tone={qMeta.tone}>
                         {img.qualityAssessment?.quality_grade || 'pending'}
                       </StatusBadge>
                     </div>
-                    <p className="text-[11px] capitalize tabular-nums text-[#667085]">
+                    <p className="text-[11px] capitalize tabular-nums text-[var(--color-muted)]">
                       Eye: {img.eye_side} · {img.width_px}×{img.height_px}
                     </p>
                     {latestPred ? (
-                      <div className="rounded-md border border-[#E8ECF0] bg-white p-2.5 text-[11px]">
-                        <p className="font-medium text-[#1D2939]">
+                      <div className="rounded-md border border-[var(--color-border-subtle)] bg-white p-2.5 text-[11px]">
+                        <p className="font-medium text-[var(--color-text-strong)]">
                           DR {latestPred.dr_grade} ({latestPred.dr_label}) ·{' '}
                           {formatPercent(latestPred.dr_confidence)}
                         </p>
-                        <p className="mt-0.5 tabular-nums text-[#667085]">
+                        <p className="mt-0.5 tabular-nums text-[var(--color-muted)]">
                           Glaucoma: {latestPred.glaucoma_detected ? 'Positive' : 'Negative'} (
                           {formatPercent(latestPred.glaucoma_probability)})
                         </p>
                         {latestPred.screening_session_id && (
                           <Link
                             to={`/screenings/${latestPred.screening_session_id}`}
-                            className="mt-1.5 inline-block font-medium text-[#426B80] hover:underline"
+                            className="mt-1.5 inline-block font-medium text-[var(--color-secondary)] hover:underline"
                           >
                             View Screening Session
                           </Link>
                         )}
                       </div>
                     ) : (
-                      <p className="text-[11px] text-[#667085]">No prediction recorded yet</p>
+                      <p className="text-[11px] text-[var(--color-muted)]">No prediction recorded yet</p>
                     )}
                   </div>
                 </article>
@@ -576,27 +576,27 @@ export function PatientDetailPage() {
       {/* Patient Reports */}
       <section className="ui-surface space-y-3 p-5">
         <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-[#172F46]" aria-hidden="true" />
-          <h2 className="text-sm font-semibold text-[#1D2939]">Patient Screening Reports</h2>
+          <FileText className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+          <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">Patient Screening Reports</h2>
         </div>
 
         {reports.length === 0 ? (
-          <p className="text-xs text-[#667085]">
+          <p className="text-xs text-[var(--color-muted)]">
             No screening reports generated for this patient yet.
           </p>
         ) : (
-          <div className="divide-y divide-[#E8ECF0]">
+          <div className="divide-y divide-[var(--color-border-subtle)]">
             {reports.map((rep) => (
               <div key={rep.id} className="flex items-center justify-between py-2.5 text-xs">
                 <div>
-                  <p className="font-semibold text-[#1D2939]">{rep.report_number}</p>
-                  <p className="mt-0.5 text-[11px] tabular-nums text-[#667085]">
+                  <p className="font-semibold text-[var(--color-text-strong)]">{rep.report_number}</p>
+                  <p className="mt-0.5 text-[11px] tabular-nums text-[var(--color-muted)]">
                     Generated {formatDateTime(rep.generated_at)} · Format: {rep.report_format}
                   </p>
                 </div>
                 <Link
                   to={`/reports/${rep.id}`}
-                  className="font-medium text-[#426B80] hover:underline"
+                  className="font-medium text-[var(--color-secondary)] hover:underline"
                 >
                   Open Report
                 </Link>

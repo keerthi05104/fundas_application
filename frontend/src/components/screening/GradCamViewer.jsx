@@ -25,10 +25,10 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
     <section className="ui-surface space-y-4 p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-[#1D2939]">
+          <h3 className="text-sm font-semibold text-[var(--color-text-strong)]">
             Model Explainability (Grad-CAM Visualization)
           </h3>
-          <p className="mt-0.5 text-xs text-[#667085]">
+          <p className="mt-0.5 text-xs text-[var(--color-muted)]">
             Highlights spatial regions receiving model attention for the selected task — not confirmed pathology.
           </p>
         </div>
@@ -53,15 +53,15 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
           <div
             role="group"
             aria-label="Grad-CAM view mode"
-            className="inline-flex rounded-lg border border-[#D8DEE5] bg-[#F8F9FA] p-0.5 text-xs"
+            className="inline-flex rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-0.5 text-xs"
           >
             <button
               type="button"
               onClick={() => setViewMode('side-by-side')}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors ${
                 viewMode === 'side-by-side'
-                  ? 'bg-white text-[#1D2939] shadow-xs'
-                  : 'text-[#667085] hover:text-[#1D2939]'
+                  ? 'bg-white text-[var(--color-text-strong)] shadow-xs'
+                  : 'text-[var(--color-muted)] hover:text-[var(--color-text-strong)]'
               }`}
             >
               <Columns className="h-3.5 w-3.5" aria-hidden="true" />
@@ -72,8 +72,8 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
               onClick={() => setViewMode('original')}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors ${
                 viewMode === 'original'
-                  ? 'bg-white text-[#1D2939] shadow-xs'
-                  : 'text-[#667085] hover:text-[#1D2939]'
+                  ? 'bg-white text-[var(--color-text-strong)] shadow-xs'
+                  : 'text-[var(--color-muted)] hover:text-[var(--color-text-strong)]'
               }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -85,8 +85,8 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
               disabled={!activeExplanation}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors disabled:opacity-40 ${
                 viewMode === 'heatmap'
-                  ? 'bg-white text-[#1D2939] shadow-xs'
-                  : 'text-[#667085] hover:text-[#1D2939]'
+                  ? 'bg-white text-[var(--color-text-strong)] shadow-xs'
+                  : 'text-[var(--color-muted)] hover:text-[var(--color-text-strong)]'
               }`}
             >
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
@@ -98,8 +98,8 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
               disabled={!activeExplanation || !originalImageUrl}
               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors disabled:opacity-40 ${
                 viewMode === 'overlay'
-                  ? 'bg-white text-[#1D2939] shadow-xs'
-                  : 'text-[#667085] hover:text-[#1D2939]'
+                  ? 'bg-white text-[var(--color-text-strong)] shadow-xs'
+                  : 'text-[var(--color-muted)] hover:text-[var(--color-text-strong)]'
               }`}
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
 
       {viewMode === 'side-by-side' && (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <figure className="overflow-hidden rounded-lg border border-[#D8DEE5] bg-[#101828]">
+          <figure className="overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-sidebar)]">
             {originalImageUrl ? (
               <img
                 src={originalImageUrl}
@@ -126,16 +126,16 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
                 className="mx-auto max-h-72 w-full object-contain"
               />
             ) : (
-              <div className="flex h-60 items-center justify-center text-xs text-[#98A2B3]">
+              <div className="flex h-60 items-center justify-center text-xs text-white/65">
                 Original image URL unavailable
               </div>
             )}
-            <figcaption className="border-t border-[#1D2939] bg-[#172F46] px-3 py-1.5 text-[11px] font-medium text-slate-200">
+            <figcaption className="border-t border-white/10 bg-[var(--color-primary)] px-3 py-1.5 text-[11px] font-medium text-white/90">
               Original Retinal Fundus Image
             </figcaption>
           </figure>
 
-          <figure className="overflow-hidden rounded-lg border border-[#D8DEE5] bg-[#101828]">
+          <figure className="overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-sidebar)]">
             {activeExplanation?.signedUrl ? (
               <img
                 src={activeExplanation.signedUrl}
@@ -143,11 +143,11 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
                 className="mx-auto max-h-72 w-full object-contain"
               />
             ) : (
-              <div className="flex h-60 items-center justify-center text-xs text-[#98A2B3]">
+              <div className="flex h-60 items-center justify-center text-xs text-white/65">
                 Grad-CAM heatmap unavailable
               </div>
             )}
-            <figcaption className="border-t border-[#1D2939] bg-[#172F46] px-3 py-1.5 text-[11px] font-medium text-slate-200">
+            <figcaption className="border-t border-white/10 bg-[var(--color-primary)] px-3 py-1.5 text-[11px] font-medium text-white/90">
               {activeExplanation
                 ? `Grad-CAM Attention (${activeExplanation.target_task} — ${activeExplanation.target_class_label})`
                 : 'Grad-CAM Attention Heatmap'}
@@ -157,7 +157,7 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
       )}
 
       {viewMode === 'original' && (
-        <div className="overflow-hidden rounded-lg border border-[#D8DEE5] bg-[#101828]">
+        <div className="overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-sidebar)]">
           {originalImageUrl ? (
             <img
               src={originalImageUrl}
@@ -165,7 +165,7 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
               className="mx-auto max-h-80 w-full object-contain"
             />
           ) : (
-            <div className="flex h-64 items-center justify-center text-xs text-[#98A2B3]">
+            <div className="flex h-64 items-center justify-center text-xs text-white/65">
               Original image unavailable
             </div>
           )}
@@ -173,7 +173,7 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
       )}
 
       {viewMode === 'heatmap' && activeExplanation?.signedUrl && (
-        <div className="overflow-hidden rounded-lg border border-[#D8DEE5] bg-[#101828]">
+        <div className="overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-sidebar)]">
           <img
             src={activeExplanation.signedUrl}
             alt="Grad-CAM attention heatmap"
@@ -184,7 +184,7 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
 
       {viewMode === 'overlay' && originalImageUrl && activeExplanation?.signedUrl && (
         <div className="space-y-3">
-          <div className="relative mx-auto flex max-h-80 items-center justify-center overflow-hidden rounded-lg border border-[#D8DEE5] bg-[#101828]">
+          <div className="relative mx-auto flex max-h-80 items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-sidebar)]">
             <img
               src={originalImageUrl}
               alt="Original fundus base layer"
@@ -197,7 +197,7 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
               style={{ opacity: overlayOpacity / 100 }}
             />
           </div>
-          <div className="flex items-center gap-3 text-xs text-[#344054]">
+          <div className="flex items-center gap-3 text-xs text-[var(--color-text)]">
             <label htmlFor="gradcam-opacity" className="font-medium tabular-nums">
               Heatmap Blend ({overlayOpacity}%)
             </label>
@@ -208,7 +208,7 @@ export function GradCamViewer({ originalImageUrl, explanations = [] }) {
               max={100}
               value={overlayOpacity}
               onChange={(e) => setOverlayOpacity(Number(e.target.value))}
-              className="w-48 accent-[#426B80]"
+              className="w-48 accent-[var(--color-secondary)]"
             />
           </div>
         </div>

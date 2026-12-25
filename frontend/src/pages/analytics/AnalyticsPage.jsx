@@ -80,14 +80,14 @@ export function AnalyticsPage() {
         actions={
           <label
             htmlFor="analytics-external-only"
-            className="inline-flex h-9 items-center gap-2 rounded-[9px] border border-[#D8DEE5] bg-white px-3 text-xs font-medium text-[#344054]"
+            className="inline-flex h-9 items-center gap-2 rounded-[9px] border border-[var(--color-border)] bg-white px-3 text-xs font-medium text-[var(--color-text)]"
           >
             <input
               id="analytics-external-only"
               type="checkbox"
               checked={externalOnly}
               onChange={(e) => setExternalOnly(e.target.checked)}
-              className="rounded border-[#D8DEE5] accent-[#426B80]"
+              className="rounded border-[var(--color-border)] accent-[var(--color-secondary)]"
             />
             External Validation Runs Only
           </label>
@@ -109,8 +109,8 @@ export function AnalyticsPage() {
           {/* Registered AI Models & Foundation Candidates */}
           <section className="ui-surface space-y-4 p-5">
             <div className="flex items-center gap-2">
-              <Cpu className="h-4 w-4 text-[#172F46]" aria-hidden="true" />
-              <h2 className="text-sm font-semibold text-[#1D2939]">
+              <Cpu className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+              <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
                 Registered Models &amp; Foundation Candidates
               </h2>
             </div>
@@ -126,18 +126,18 @@ export function AnalyticsPage() {
                 {models.map((m) => (
                   <div
                     key={m.id}
-                    className="space-y-2 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-4 text-xs"
+                    className="space-y-2 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-4 text-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="font-semibold text-[#1D2939]">{m.display_name}</p>
-                        <p className="font-mono text-[11px] text-[#667085]">{m.architecture}</p>
+                        <p className="font-semibold text-[var(--color-text-strong)]">{m.display_name}</p>
+                        <p className="font-mono text-[11px] text-[var(--color-muted)]">{m.architecture}</p>
                       </div>
                       <StatusBadge tone={m.is_active ? 'success' : 'neutral'}>
                         {m.is_active ? 'Active Baseline' : m.is_foundation_candidate ? 'Candidate (Inactive)' : 'Inactive'}
                       </StatusBadge>
                     </div>
-                    {m.description && <p className="leading-relaxed text-[#667085]">{m.description}</p>}
+                    {m.description && <p className="leading-relaxed text-[var(--color-muted)]">{m.description}</p>}
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       <StatusBadge tone="info">DR: {m.supports_dr ? `${m.dr_num_classes}-class` : 'No'}</StatusBadge>
                       <StatusBadge tone="info">Glaucoma: {m.supports_glaucoma ? 'Binary' : 'No'}</StatusBadge>
@@ -156,8 +156,8 @@ export function AnalyticsPage() {
           {/* Dataset Split Isolation & Class Distributions */}
           <section className="ui-surface space-y-4 p-5">
             <div className="flex items-center gap-2">
-              <Database className="h-4 w-4 text-[#426B80]" aria-hidden="true" />
-              <h2 className="text-sm font-semibold text-[#1D2939]">
+              <Database className="h-4 w-4 text-[var(--color-secondary)]" aria-hidden="true" />
+              <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
                 Research Datasets &amp; Leakage Isolation
               </h2>
             </div>
@@ -169,9 +169,9 @@ export function AnalyticsPage() {
                 description="Register training, validation, internal test, or locked external validation datasets via /api/v1/research/datasets."
               />
             ) : (
-              <div className="overflow-x-auto rounded-lg border border-[#E8ECF0]">
-                <table className="min-w-full divide-y divide-[#E8ECF0]">
-                  <thead className="ui-table-head border-b border-[#E8ECF0]">
+              <div className="overflow-x-auto rounded-lg border border-[var(--color-border-subtle)]">
+                <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+                  <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                     <tr>
                       <th scope="col" className="px-4 py-2.5 font-semibold">Dataset</th>
                       <th scope="col" className="px-4 py-2.5 font-semibold">Source</th>
@@ -180,16 +180,16 @@ export function AnalyticsPage() {
                       <th scope="col" className="px-4 py-2.5 font-semibold">Samples (DR / Glaucoma)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E8ECF0] bg-white">
+                  <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                     {datasets.map((ds) => (
-                      <tr key={ds.id} className="transition-colors hover:bg-[#F8F9FA]">
-                        <td className="ui-table-cell font-medium text-[#1D2939]">
+                      <tr key={ds.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
+                        <td className="ui-table-cell font-medium text-[var(--color-text-strong)]">
                           {ds.name}{' '}
-                          <span className="font-mono text-[11px] font-normal text-[#667085]">
+                          <span className="font-mono text-[11px] font-normal text-[var(--color-muted)]">
                             ({ds.dataset_key})
                           </span>
                         </td>
-                        <td className="ui-table-cell text-[#344054]">{ds.source_name}</td>
+                        <td className="ui-table-cell text-[var(--color-text)]">{ds.source_name}</td>
                         <td className="ui-table-cell">
                           <StatusBadge tone={ds.split_role === 'external_validation' ? 'info' : 'neutral'}>
                             {ds.split_role}
@@ -202,7 +202,7 @@ export function AnalyticsPage() {
                             '—'
                           )}
                         </td>
-                        <td className="ui-table-cell tabular-nums text-[#344054]">
+                        <td className="ui-table-cell tabular-nums text-[var(--color-text)]">
                           {ds.total_samples ?? '—'} ({ds.dr_labeled_samples ?? '—'} /{' '}
                           {ds.glaucoma_labeled_samples ?? '—'})
                         </td>
@@ -217,8 +217,8 @@ export function AnalyticsPage() {
           {/* Model Evaluation Runs & Chart */}
           <section className="ui-surface space-y-4 p-5">
             <div className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-[#172F46]" aria-hidden="true" />
-              <h2 className="text-sm font-semibold text-[#1D2939]">
+              <BarChart3 className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+              <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
                 Dataset Evaluation Metrics &amp; Confusion Matrices
               </h2>
             </div>
@@ -234,27 +234,27 @@ export function AnalyticsPage() {
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={evalChartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E8ECF0" />
-                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#667085' }} />
-                      <YAxis domain={[0, 1]} tick={{ fontSize: 11, fill: '#667085' }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border-subtle)" />
+                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--color-muted)' }} />
+                      <YAxis domain={[0, 1]} tick={{ fontSize: 11, fill: 'var(--color-muted)' }} />
                       <Tooltip
                         contentStyle={{
-                          borderColor: '#D8DEE5',
+                          borderColor: 'var(--color-border)',
                           borderRadius: '8px',
                           fontSize: '12px',
                         }}
                       />
                       <Legend wrapperStyle={{ fontSize: 11 }} />
-                      <Bar dataKey="drMacroF1" name="DR Macro F1" fill="#172F46" radius={[3, 3, 0, 0]} />
-                      <Bar dataKey="drQwk" name="DR QWK" fill="#426B80" radius={[3, 3, 0, 0]} />
-                      <Bar dataKey="glaucomaRocAuc" name="Glaucoma ROC-AUC" fill="#4F817A" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="drMacroF1" name="DR Macro F1" fill="var(--color-primary)" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="drQwk" name="DR QWK" fill="var(--color-secondary)" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="glaucomaRocAuc" name="Glaucoma ROC-AUC" fill="var(--color-positive)" radius={[3, 3, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
 
-                <div className="overflow-x-auto rounded-lg border border-[#E8ECF0]">
-                  <table className="min-w-full divide-y divide-[#E8ECF0]">
-                    <thead className="ui-table-head border-b border-[#E8ECF0]">
+                <div className="overflow-x-auto rounded-lg border border-[var(--color-border-subtle)]">
+                  <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+                    <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                       <tr>
                         <th scope="col" className="px-4 py-2.5 font-semibold">Model Version</th>
                         <th scope="col" className="px-4 py-2.5 font-semibold">Dataset</th>
@@ -263,10 +263,10 @@ export function AnalyticsPage() {
                         <th scope="col" className="px-4 py-2.5 font-semibold">Glaucoma Sens / Spec / ROC-AUC</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8ECF0] bg-white">
+                    <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                       {evaluations.map((ev) => (
-                        <tr key={ev.id} className="transition-colors hover:bg-[#F8F9FA]">
-                          <td className="ui-table-cell font-medium text-[#1D2939]">
+                        <tr key={ev.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
+                          <td className="ui-table-cell font-medium text-[var(--color-text-strong)]">
                             <div className="flex flex-wrap items-center gap-2">
                               <span>{ev.model_versions?.version_tag}</span>
                               {ev.is_external_validation && (
@@ -274,7 +274,7 @@ export function AnalyticsPage() {
                               )}
                             </div>
                           </td>
-                          <td className="ui-table-cell text-[#344054]">
+                          <td className="ui-table-cell text-[var(--color-text)]">
                             {ev.research_datasets?.name || '—'}
                           </td>
                           <td className="ui-table-cell tabular-nums">{ev.sample_count}</td>
@@ -301,9 +301,9 @@ export function AnalyticsPage() {
                       .map((ev) => (
                         <div
                           key={ev.id}
-                          className="rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3 text-xs"
+                          className="rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3 text-xs"
                         >
-                          <p className="mb-2 font-semibold text-[#1D2939]">
+                          <p className="mb-2 font-semibold text-[var(--color-text-strong)]">
                             Confusion Matrix — {ev.model_versions?.version_tag} on{' '}
                             {ev.research_datasets?.dataset_key}
                           </p>
@@ -315,10 +315,10 @@ export function AnalyticsPage() {
                                     {row.map((val, cIdx) => (
                                       <td
                                         key={cIdx}
-                                        className={`border border-[#D8DEE5] px-2.5 py-1 ${
+                                        className={`border border-[var(--color-border)] px-2.5 py-1 ${
                                           rIdx === cIdx
-                                            ? 'bg-[#EEF3F6] font-semibold text-[#172F46]'
-                                            : 'bg-white text-[#344054]'
+                                            ? 'bg-[var(--color-secondary)]/10 font-semibold text-[var(--color-primary)]'
+                                            : 'bg-white text-[var(--color-text)]'
                                         }`}
                                       >
                                         {val}
@@ -341,8 +341,8 @@ export function AnalyticsPage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section className="ui-surface space-y-3 p-5">
               <div className="flex items-center gap-2">
-                <Scale className="h-4 w-4 text-[#426B80]" aria-hidden="true" />
-                <h2 className="text-sm font-semibold text-[#1D2939]">
+                <Scale className="h-4 w-4 text-[var(--color-secondary)]" aria-hidden="true" />
+                <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
                   Group-Wise Fairness Evaluations
                 </h2>
               </div>
@@ -353,9 +353,9 @@ export function AnalyticsPage() {
                   description="Group-wise performance summaries across available demographic or dataset metadata will appear here."
                 />
               ) : (
-                <div className="overflow-x-auto rounded-lg border border-[#E8ECF0]">
-                  <table className="min-w-full divide-y divide-[#E8ECF0]">
-                    <thead className="ui-table-head border-b border-[#E8ECF0]">
+                <div className="overflow-x-auto rounded-lg border border-[var(--color-border-subtle)]">
+                  <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+                    <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                       <tr>
                         <th scope="col" className="px-3 py-2.5 font-semibold">Attribute / Group</th>
                         <th scope="col" className="px-3 py-2.5 font-semibold">N (Missing)</th>
@@ -363,10 +363,10 @@ export function AnalyticsPage() {
                         <th scope="col" className="px-3 py-2.5 font-semibold">Glauc Sens / Spec</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E8ECF0] bg-white">
+                    <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                       {fairness.map((f) => (
-                        <tr key={f.id} className="transition-colors hover:bg-[#F8F9FA]">
-                          <td className="ui-table-cell px-3 py-2 font-medium text-[#1D2939]">
+                        <tr key={f.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
+                          <td className="ui-table-cell px-3 py-2 font-medium text-[var(--color-text-strong)]">
                             {f.grouping_attribute}: {f.group_value}
                           </td>
                           <td className="ui-table-cell px-3 py-2 tabular-nums">
@@ -388,8 +388,8 @@ export function AnalyticsPage() {
 
             <section className="ui-surface space-y-3 p-5">
               <div className="flex items-center gap-2">
-                <GitCompare className="h-4 w-4 text-[#172F46]" aria-hidden="true" />
-                <h2 className="text-sm font-semibold text-[#1D2939]">Model Version Comparisons</h2>
+                <GitCompare className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />
+                <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">Model Version Comparisons</h2>
               </div>
               {comparisons.length === 0 ? (
                 <EmptyState
@@ -402,13 +402,13 @@ export function AnalyticsPage() {
                   {comparisons.map((cmp) => (
                     <div
                       key={cmp.id}
-                      className="space-y-1 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3"
+                      className="space-y-1 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3"
                     >
-                      <p className="font-semibold text-[#1D2939]">{cmp.comparison_name}</p>
-                      <p className="text-[#667085]">
+                      <p className="font-semibold text-[var(--color-text-strong)]">{cmp.comparison_name}</p>
+                      <p className="text-[var(--color-muted)]">
                         {cmp.baseline?.version_tag} vs {cmp.candidate?.version_tag}
                       </p>
-                      <pre className="mt-1 overflow-x-auto rounded border border-[#E8ECF0] bg-white p-2 font-mono text-[11px] text-[#344054]">
+                      <pre className="mt-1 overflow-x-auto rounded border border-[var(--color-border-subtle)] bg-white p-2 font-mono text-[11px] text-[var(--color-text)]">
                         {JSON.stringify(cmp.metric_deltas, null, 2)}
                       </pre>
                     </div>

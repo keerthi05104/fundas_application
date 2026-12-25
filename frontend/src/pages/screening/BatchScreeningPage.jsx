@@ -395,15 +395,15 @@ export function BatchScreeningPage() {
         title="Batch Retinal Scanning & Mapping"
         subtitle="Upload multiple retinal images via existing patient mapping or verified CSV mapping, track per-image inference, retry failures, and export consolidated reports."
         actions={
-          <div className="inline-flex rounded-lg border border-[#D8DEE5] bg-white p-1 text-xs">
+          <div className="inline-flex rounded-lg border border-[var(--color-border)] bg-white p-1 text-xs">
             <Link
               to="/screenings/new"
-              className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium text-[#667085] transition-colors hover:bg-[#F7F9FA] hover:text-[#1D2939]"
+              className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium text-[var(--color-muted)] transition-colors hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-strong)]"
             >
               <ScanEye className="h-3.5 w-3.5" aria-hidden="true" />
               Single Screening
             </Link>
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#172F46] px-3 py-1.5 font-medium text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-primary)] px-3 py-1.5 font-medium text-white">
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
               Batch Scanning
             </span>
@@ -415,15 +415,15 @@ export function BatchScreeningPage() {
 
       {/* Workflow Mode Switcher */}
       <section className="ui-surface space-y-5 p-5">
-        <div className="flex flex-col gap-3 border-b border-[#E8ECF0] pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="inline-flex rounded-lg border border-[#D8DEE5] bg-[#F8F9FA] p-1 text-xs">
+        <div className="flex flex-col gap-3 border-b border-[var(--color-border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="inline-flex rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-1 text-xs">
             <button
               type="button"
               onClick={() => setMappingMode('manual')}
               className={`rounded-md px-3 py-1.5 font-medium transition-colors ${
                 mappingMode === 'manual'
-                  ? 'bg-white text-[#1D2939] shadow-xs'
-                  : 'text-[#667085] hover:text-[#1D2939]'
+                  ? 'bg-white text-[var(--color-text-strong)] shadow-xs'
+                  : 'text-[var(--color-muted)] hover:text-[var(--color-text-strong)]'
               }`}
             >
               Workflow A: Existing Patient Mapping
@@ -433,8 +433,8 @@ export function BatchScreeningPage() {
               onClick={() => setMappingMode('csv')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition-colors ${
                 mappingMode === 'csv'
-                  ? 'bg-white text-[#1D2939] shadow-xs'
-                  : 'text-[#667085] hover:text-[#1D2939]'
+                  ? 'bg-white text-[var(--color-text-strong)] shadow-xs'
+                  : 'text-[var(--color-muted)] hover:text-[var(--color-text-strong)]'
               }`}
             >
               <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
@@ -446,7 +446,7 @@ export function BatchScreeningPage() {
             <button
               type="button"
               onClick={applyActivePatientToAll}
-              className="ui-btn-secondary border-[#426B80]/40 text-xs text-[#426B80]"
+              className="ui-btn-secondary border-[var(--color-secondary)]/40 text-xs text-[var(--color-secondary)]"
             >
               Assign Active Patient ({activePatient.external_patient_code}) to Pending Images
             </button>
@@ -467,26 +467,26 @@ export function BatchScreeningPage() {
             />
           </div>
           <div className="flex items-end pb-2">
-            <label htmlFor="batch-run-preds" className="inline-flex items-center gap-2 text-xs text-[#344054]">
+            <label htmlFor="batch-run-preds" className="inline-flex items-center gap-2 text-xs text-[var(--color-text)]">
               <input
                 id="batch-run-preds"
                 type="checkbox"
                 checked={runPredictions}
                 onChange={(e) => setRunPredictions(e.target.checked)}
-                className="rounded border-[#D8DEE5] accent-[#426B80]"
+                className="rounded border-[var(--color-border)] accent-[var(--color-secondary)]"
               />
               Run AI model inference automatically
             </label>
           </div>
           <div className="flex items-end pb-2">
-            <label htmlFor="batch-gradcam" className="inline-flex items-center gap-2 text-xs text-[#344054]">
+            <label htmlFor="batch-gradcam" className="inline-flex items-center gap-2 text-xs text-[var(--color-text)]">
               <input
                 id="batch-gradcam"
                 type="checkbox"
                 checked={includeGradcam}
                 disabled={!runPredictions}
                 onChange={(e) => setIncludeGradcam(e.target.checked)}
-                className="rounded border-[#D8DEE5] accent-[#426B80]"
+                className="rounded border-[var(--color-border)] accent-[var(--color-secondary)]"
               />
               Generate Grad-CAM heatmaps
             </label>
@@ -495,18 +495,18 @@ export function BatchScreeningPage() {
 
         {/* Workflow B: CSV Upload & Validation */}
         {mappingMode === 'csv' && (
-          <div className="space-y-3 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-4">
+          <div className="space-y-3 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-semibold text-[#1D2939]">
+                <p className="text-xs font-semibold text-[var(--color-text-strong)]">
                   CSV Patient-to-Image Mapping Verification
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#667085]">
+                <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">
                   Upload a CSV with header columns <code className="font-mono">patient_code,filename,eye_side</code>. Unmatched patients or filenames are blocked before upload.
                 </p>
               </div>
               <label className="ui-btn-secondary cursor-pointer">
-                <FileSpreadsheet className="h-3.5 w-3.5 text-[#426B80]" aria-hidden="true" />
+                <FileSpreadsheet className="h-3.5 w-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
                 {validatingCsv ? 'Validating...' : csvFilename || 'Choose CSV File'}
                 <input
                   type="file"
@@ -568,9 +568,9 @@ export function BatchScreeningPage() {
         )}
 
         {/* Image Dropzone */}
-        <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-[#C9D3DC] bg-[#F8F9FA] p-6 text-center transition-colors hover:border-[#426B80]">
-          <UploadCloud className="h-7 w-7 text-[#426B80]" aria-hidden="true" />
-          <p className="mt-2 text-xs font-medium text-[#1D2939]">
+        <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-6 text-center transition-colors hover:border-[var(--color-secondary)]">
+          <UploadCloud className="h-7 w-7 text-[var(--color-secondary)]" aria-hidden="true" />
+          <p className="mt-2 text-xs font-medium text-[var(--color-text-strong)]">
             Select multiple JPEG or PNG retinal images (max 50 per batch, 15 MB each)
           </p>
           <input
@@ -583,9 +583,9 @@ export function BatchScreeningPage() {
         </label>
 
         {queue.length > 0 && (
-          <div className="overflow-x-auto rounded-lg border border-[#E8ECF0]">
-            <table className="min-w-full divide-y divide-[#E8ECF0]">
-              <thead className="ui-table-head border-b border-[#E8ECF0]">
+          <div className="overflow-x-auto rounded-lg border border-[var(--color-border-subtle)]">
+            <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+              <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                 <tr>
                   <th scope="col" className="px-4 py-2.5 font-semibold">Preview &amp; File</th>
                   <th scope="col" className="px-4 py-2.5 font-semibold">Mapped Patient</th>
@@ -594,21 +594,21 @@ export function BatchScreeningPage() {
                   <th scope="col" className="px-4 py-2.5 text-right font-semibold">Remove</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8ECF0] bg-white">
+              <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                 {queue.map((item) => (
-                  <tr key={item.localId} className="transition-colors hover:bg-[#F8F9FA]">
+                  <tr key={item.localId} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
                     <td className="ui-table-cell">
                       <div className="flex items-center gap-2.5">
                         <img
                           src={item.previewUrl}
                           alt={item.file.name}
-                          className="h-10 w-10 shrink-0 rounded border border-[#D8DEE5] bg-[#101828] object-cover"
+                          className="h-10 w-10 shrink-0 rounded border border-[var(--color-border)] bg-[var(--color-sidebar)] object-cover"
                         />
                         <div className="min-w-0">
-                          <p className="max-w-xs truncate text-xs font-medium text-[#1D2939]">
+                          <p className="max-w-xs truncate text-xs font-medium text-[var(--color-text-strong)]">
                             {item.file.name}
                           </p>
-                          <p className="tabular-nums text-[11px] text-[#667085]">
+                          <p className="tabular-nums text-[11px] text-[var(--color-muted)]">
                             {formatFileSize(item.file.size)}
                           </p>
                         </div>
@@ -620,7 +620,7 @@ export function BatchScreeningPage() {
                         value={item.patientId}
                         disabled={processing || item.uploadStatus === 'uploaded' || mappingMode === 'csv'}
                         onChange={(e) => updateRow(item.localId, { patientId: e.target.value })}
-                        className="h-8 rounded-md border border-[#D8DEE5] bg-white px-2 text-xs text-[#1D2939] focus:border-[#426B80] focus:outline-none disabled:bg-[#F8F9FA] disabled:text-[#667085]"
+                        className="h-8 rounded-md border border-[var(--color-border)] bg-white px-2 text-xs text-[var(--color-text-strong)] focus:border-[var(--color-secondary)] focus:outline-none disabled:bg-[var(--color-surface-subtle)] disabled:text-[var(--color-muted)]"
                       >
                         <option value="">-- Select patient --</option>
                         {patients.map((p) => (
@@ -636,7 +636,7 @@ export function BatchScreeningPage() {
                         value={item.eyeSide}
                         disabled={processing || item.uploadStatus === 'uploaded'}
                         onChange={(e) => updateRow(item.localId, { eyeSide: e.target.value })}
-                        className="h-8 rounded-md border border-[#D8DEE5] bg-white px-2 text-xs text-[#1D2939] focus:border-[#426B80] focus:outline-none disabled:bg-[#F8F9FA] disabled:text-[#667085]"
+                        className="h-8 rounded-md border border-[var(--color-border)] bg-white px-2 text-xs text-[var(--color-text-strong)] focus:border-[var(--color-secondary)] focus:outline-none disabled:bg-[var(--color-surface-subtle)] disabled:text-[var(--color-muted)]"
                       >
                         <option value="left">Left</option>
                         <option value="right">Right</option>
@@ -667,7 +667,7 @@ export function BatchScreeningPage() {
                         aria-label={`Remove ${item.file.name} from queue`}
                         disabled={processing}
                         onClick={() => removeRow(item.localId)}
-                        className="text-[#8A96A3] transition-colors hover:text-rose-700 disabled:opacity-40"
+                        className="text-[var(--color-muted)] transition-colors hover:text-[var(--color-danger)] disabled:opacity-40"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -679,7 +679,7 @@ export function BatchScreeningPage() {
           </div>
         )}
 
-        <div className="flex justify-end border-t border-[#E8ECF0] pt-4">
+        <div className="flex justify-end border-t border-[var(--color-border-subtle)] pt-4">
           <button
             type="button"
             disabled={processing || queue.length === 0}
@@ -704,22 +704,22 @@ export function BatchScreeningPage() {
       {/* Active Batch Results */}
       {batchResult && (
         <section className="ui-surface space-y-4 p-5">
-          <div className="flex flex-col gap-3 border-b border-[#E8ECF0] pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-[var(--color-border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <Layers className="h-4 w-4 text-[#426B80]" aria-hidden="true" />
-                <h2 className="text-sm font-semibold text-[#1D2939]">{batchResult.batch_name}</h2>
+                <Layers className="h-4 w-4 text-[var(--color-secondary)]" aria-hidden="true" />
+                <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">{batchResult.batch_name}</h2>
                 <StatusBadge
                   tone={BATCH_STATUS_META[batchResult.status]?.tone || 'neutral'}
                 >
                   {BATCH_STATUS_META[batchResult.status]?.label || batchResult.status}
                 </StatusBadge>
               </div>
-              <p className="mt-1 tabular-nums text-[11px] text-[#667085]">
+              <p className="mt-1 tabular-nums text-[11px] text-[var(--color-muted)]">
                 Batch ID: <span className="font-mono">{batchResult.id}</span> · Succeeded:{' '}
-                <strong className="font-medium text-[#1D2939]">{batchResult.processed_images}</strong>/
+                <strong className="font-medium text-[var(--color-text-strong)]">{batchResult.processed_images}</strong>/
                 {batchResult.total_images} · Failed:{' '}
-                <strong className="font-medium text-[#1D2939]">{batchResult.failed_images}</strong>
+                <strong className="font-medium text-[var(--color-text-strong)]">{batchResult.failed_images}</strong>
               </p>
             </div>
 
@@ -763,9 +763,9 @@ export function BatchScreeningPage() {
 
           {batchResult.total_images > 0 && (
             <div className="space-y-1.5">
-              <div className="flex h-2 w-full overflow-hidden rounded-full bg-[#E8ECF0]">
+              <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--color-border-subtle)]">
                 <div
-                  className="h-full bg-[#4F817A]"
+                  className="h-full bg-[var(--color-positive)]"
                   style={{
                     width: `${Math.round(
                       ((batchResult.processed_images || 0) / batchResult.total_images) * 100
@@ -773,7 +773,7 @@ export function BatchScreeningPage() {
                   }}
                 />
                 <div
-                  className="h-full bg-[#8E3B35]"
+                  className="h-full bg-[var(--color-danger)]"
                   style={{
                     width: `${Math.round(
                       ((batchResult.failed_images || 0) / batchResult.total_images) * 100
@@ -781,13 +781,13 @@ export function BatchScreeningPage() {
                   }}
                 />
               </div>
-              <div className="flex flex-wrap gap-4 text-[11px] tabular-nums text-[#667085]">
+              <div className="flex flex-wrap gap-4 text-[11px] tabular-nums text-[var(--color-muted)]">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#4F817A]" aria-hidden="true" />
+                  <span className="h-2 w-2 rounded-full bg-[var(--color-positive)]" aria-hidden="true" />
                   Succeeded: {batchResult.processed_images}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#8E3B35]" aria-hidden="true" />
+                  <span className="h-2 w-2 rounded-full bg-[var(--color-danger)]" aria-hidden="true" />
                   Failed: {batchResult.failed_images}
                 </span>
                 <span>Total: {batchResult.total_images}</span>
@@ -795,9 +795,9 @@ export function BatchScreeningPage() {
             </div>
           )}
 
-          <div className="overflow-x-auto rounded-lg border border-[#E8ECF0]">
-            <table className="min-w-full divide-y divide-[#E8ECF0]">
-              <thead className="ui-table-head border-b border-[#E8ECF0]">
+          <div className="overflow-x-auto rounded-lg border border-[var(--color-border-subtle)]">
+            <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+              <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                 <tr>
                   <th scope="col" className="px-4 py-2.5 font-semibold">Patient</th>
                   <th scope="col" className="px-4 py-2.5 font-semibold">Image / Eye</th>
@@ -807,29 +807,29 @@ export function BatchScreeningPage() {
                   <th scope="col" className="px-4 py-2.5 text-right font-semibold">Records</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8ECF0] bg-white">
+              <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                 {(batchResult.items || []).map((row) => {
                   const pred = row.predictions;
                   return (
-                    <tr key={row.id} className="transition-colors hover:bg-[#F8F9FA]">
+                    <tr key={row.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
                       <td className="ui-table-cell">
                         <Link
                           to={`/patients/${row.patient_id || row.patients?.id}`}
-                          className="font-medium text-[#1D2939] hover:text-[#426B80] hover:underline"
+                          className="font-medium text-[var(--color-text-strong)] hover:text-[var(--color-secondary)] hover:underline"
                         >
                           {row.patients?.full_name || 'Patient'}
                         </Link>
                         {row.patients?.external_patient_code && (
-                          <p className="font-mono text-[11px] text-[#667085]">
+                          <p className="font-mono text-[11px] text-[var(--color-muted)]">
                             {row.patients.external_patient_code}
                           </p>
                         )}
                       </td>
                       <td className="ui-table-cell">
-                        <p className="text-[#1D2939]">
+                        <p className="text-[var(--color-text-strong)]">
                           {row.retinal_images?.original_filename || row.image_id?.slice(0, 8)}
                         </p>
-                        <p className="text-[11px] capitalize text-[#667085]">
+                        <p className="text-[11px] capitalize text-[var(--color-muted)]">
                           Eye: {row.retinal_images?.eye_side || 'unknown'}
                         </p>
                       </td>
@@ -864,7 +864,7 @@ export function BatchScreeningPage() {
                         {row.screening_session_id ? (
                           <Link
                             to={`/screenings/${row.screening_session_id}`}
-                            className="text-xs font-medium text-[#426B80] hover:underline"
+                            className="text-xs font-medium text-[var(--color-secondary)] hover:underline"
                           >
                             Open Screening
                           </Link>
@@ -884,12 +884,12 @@ export function BatchScreeningPage() {
       {/* Recent Batch History */}
       {recentBatches.length > 0 && (
         <section className="ui-surface overflow-hidden">
-          <div className="border-b border-[#E8ECF0] px-5 py-3.5 text-sm font-semibold text-[#1D2939]">
+          <div className="border-b border-[var(--color-border-subtle)] px-5 py-3.5 text-sm font-semibold text-[var(--color-text-strong)]">
             Recent Batch Runs
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#E8ECF0]">
-              <thead className="ui-table-head border-b border-[#E8ECF0]">
+            <table className="min-w-full divide-y divide-[var(--color-border-subtle)]">
+              <thead className="ui-table-head border-b border-[var(--color-border-subtle)]">
                 <tr>
                   <th scope="col" className="px-5 py-2.5 font-semibold">Batch Name</th>
                   <th scope="col" className="px-5 py-2.5 font-semibold">Created</th>
@@ -898,16 +898,16 @@ export function BatchScreeningPage() {
                   <th scope="col" className="px-5 py-2.5 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8ECF0] bg-white">
+              <tbody className="divide-y divide-[var(--color-border-subtle)] bg-white">
                 {recentBatches.map((b) => {
                   const meta = BATCH_STATUS_META[b.status] || { label: b.status, tone: 'neutral' };
                   return (
-                    <tr key={b.id} className="transition-colors hover:bg-[#F8F9FA]">
-                      <td className="ui-table-cell px-5 font-medium text-[#1D2939]">{b.batch_name}</td>
-                      <td className="ui-table-cell px-5 tabular-nums text-[#344054]">
+                    <tr key={b.id} className="transition-colors hover:bg-[var(--color-surface-subtle)]">
+                      <td className="ui-table-cell px-5 font-medium text-[var(--color-text-strong)]">{b.batch_name}</td>
+                      <td className="ui-table-cell px-5 tabular-nums text-[var(--color-text)]">
                         {formatDateTime(b.created_at)}
                       </td>
-                      <td className="ui-table-cell px-5 tabular-nums text-[#344054]">
+                      <td className="ui-table-cell px-5 tabular-nums text-[var(--color-text)]">
                         {b.processed_images}/{b.total_images} ok · {b.failed_images} failed
                       </td>
                       <td className="ui-table-cell px-5">
@@ -918,21 +918,21 @@ export function BatchScreeningPage() {
                           <button
                             type="button"
                             onClick={() => handleLoadBatch(b.id)}
-                            className="font-medium text-[#426B80] hover:underline"
+                            className="font-medium text-[var(--color-secondary)] hover:underline"
                           >
                             Inspect
                           </button>
                           <button
                             type="button"
                             onClick={() => handleExportCsv(b.id)}
-                            className="font-medium text-[#667085] hover:text-[#1D2939] hover:underline"
+                            className="font-medium text-[var(--color-muted)] hover:text-[var(--color-text-strong)] hover:underline"
                           >
                             CSV
                           </button>
                           <button
                             type="button"
                             onClick={() => handleExportPdf(b.id)}
-                            className="font-medium text-[#667085] hover:text-[#1D2939] hover:underline"
+                            className="font-medium text-[var(--color-muted)] hover:text-[var(--color-text-strong)] hover:underline"
                           >
                             PDF
                           </button>

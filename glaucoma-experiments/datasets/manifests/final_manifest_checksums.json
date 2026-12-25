@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-12-22",
+  "full_training_status": "BLOCKED_AWAITING_EXPLICIT_APPROVAL",
+  "external_datasets_status": {
+    "REFUGE": "PENDING_OFFICIAL_DOWNLOAD",
+    "DRISHTI-GS": "PENDING_OFFICIAL_DOWNLOAD"
+  },
+  "track_parity_verified_via_dataset_class": {
+    "train": {
+      "original_rows": 3385,
+      "original_gl_pos": 215,
+      "original_gl_neg": 3114,
+      "original_gl_null": 56,
+      "unique_patients": 1959,
+      "quarantined_rows": 43,
+      "track_a_eligible_total": 3299,
+      "track_a_pos": 215,
+      "track_a_neg": 3084,
+      "track_b_total_rows_incl_dr_only": 3342,
+      "track_b_dr_only_rows": 43,
+      "track_b_eligible_gl_total": 3299,
+      "track_b_gl_pos": 215,
+      "track_b_gl_neg": 3084,
+      "exact_glaucoma_id_set_match": true,
+      "only_in_track_a": [],
+      "only_in_track_b_gl": []
+    },
+    "val": {
+      "original_rows": 725,
+      "original_gl_pos": 28,
+      "original_gl_neg": 420,
+      "original_gl_null": 277,
+      "unique_patients": 420,
+      "quarantined_rows": 7,
+      "track_a_eligible_total": 443,
+      "track_a_pos": 28,
+      "track_a_neg": 415,
+      "track_b_total_rows_incl_dr_only": 718,
+      "track_b_dr_only_rows": 275,
+      "track_b_eligible_gl_total": 443,
+      "track_b_gl_pos": 28,
+      "track_b_gl_neg": 415,
+      "exact_glaucoma_id_set_match": true,
+      "only_in_track_a": [],
+      "only_in_track_b_gl": []
+    },
+    "locked_internal_test": {
+      "original_rows": 719,
+      "original_gl_pos": 39,
+      "original_gl_neg": 441,
+      "original_gl_null": 239,
+      "unique_patients": 420,
+      "quarantined_rows": 10,
+      "track_a_eligible_total": 474,
+      "track_a_pos": 39,
+      "track_a_neg": 435,
+      "track_b_total_rows_incl_dr_only": 709,
+      "track_b_dr_only_rows": 235,
+      "track_b_eligible_gl_total": 474,
+      "track_b_gl_pos": 39,
+      "track_b_gl_neg": 435,
+      "exact_glaucoma_id_set_match": true,
+      "only_in_track_a": [],
+      "only_in_track_b_gl": []
+    },
+    "locked_external_test": {
+      "original_rows": 0,
+      "original_gl_pos": 0,
+      "original_gl_neg": 0,
+      "original_gl_null": 0,
+      "unique_patients": 0,
+      "quarantined_rows": 0,
+      "track_a_eligible_total": 0,
+      "track_a_pos": 0,
+      "track_a_neg": 0,
+      "track_b_total_rows_incl_dr_only": 0,
+      "track_b_dr_only_rows": 0,
+      "track_b_eligible_gl_total": 0,
+      "track_b_gl_pos": 0,
+      "track_b_gl_neg": 0,
+      "exact_glaucoma_id_set_match": true,
+      "only_in_track_a": [],
+      "only_in_track_b_gl": []
+    }
+  },
+  "quarantined_leaked_into_datasets": [],
+  "cross_split_patient_overlaps": {
+    "train__val": 0,
+    "train__locked_internal_test": 0,
+    "train__locked_external_test": 0,
+    "val__locked_internal_test": 0,
+    "val__locked_external_test": 0,
+    "locked_internal_test__locked_external_test": 0
+  },
+  "cross_split_sha256_overlaps": {
+    "train__val": 0,
+    "train__locked_internal_test": 0,
+    "train__locked_external_test": 0,
+    "val__locked_internal_test": 0,
+    "val__locked_external_test": 0,
+    "locked_internal_test__locked_external_test": 0
+  },
+  "production_checkpoint": {
+    "path": "C:\\Users\\Keerthi K\\Documents\\linkedin-project\\testing\\fundas\\Retinal_Disease_Detection\\experiments\\efficientnet_b0_v2_imbalance_cont\\best_model.pth",
+    "size_bytes": 18942126,
+    "mtime": "2026-12-17T00:33:42.508899",
+    "sha256": "a650a9ed4637222297b70cade744d2fd904d627832ad70ef8b46b9c72f1ec995"
+  },
+  "files": {
+    "datasets/manifests/glaucoma_manifest.csv": {
+      "size_bytes": 2531842,
+      "sha256": "fc7d9ca65907f37c31cc9fd4671875f57a16834473a9fb46e0fd250c74b659ea"
+    },
+    "datasets/manifests/manifest_summary.json": {
+      "size_bytes": 5246,
+      "sha256": "ee5a39b637bc6816fe48c40e1d2df7ed5075e52c291229bf8410c838717ce99e"
+    },
+    "datasets/manifests/odir_patient_g_conflict_report.csv": {
+      "size_bytes": 18010,
+      "sha256": "8877e447f8ebf33f66e734dc3b36e663c274ea9ef71f16a0cb28fa2e06fd5e07"
+    },
+    "datasets/manifests/raw_archive_checksums.json": {
+      "size_bytes": 866,
+      "sha256": "ed3e6f0002f773784a54b1af6744bae4e0092404607a71cd244ddff92fc0013a"
+    },
+    "datasets/manifests/exact_duplicate_report.csv": {
+      "size_bytes": 102,
+      "sha256": "d6b08a840faa3c418682d7e7c6e08df8d82a08ad51599cb21e9a24b5436f2ea7"
+    },
+    "datasets/manifests/near_duplicate_analysis.json": {
+      "size_bytes": 12681,
+      "sha256": "d26ab6425efe80eff585a1ac6f929b9564cf29fc9f8705b563cbaf4a818ab67d"
+    },
+    "datasets/manifests/near_duplicate_sample_review.csv": {
+      "size_bytes": 150082,
+      "sha256": "7f44a36eda6ef500c350b7a7b96000733f5a2c828967287bcccc53a3b1f07f5d"
+    },
+    "config/track_a_dedicated.json": {
+      "size_bytes": 881,
+      "sha256": "5e13398b8d92a6ce29cd01d2f1e889d66f0cda771c5eaab98cff8a767645b1a1"
+    },
+    "config/track_b_multitask.json": {
+      "size_bytes": 930,
+      "sha256": "c87c452318d6c05469c34c2644cfd82d723acd60e9f701e382eef26f1376f333"
+    },
+    "config/phase1_experiment_plan.json": {
+      "size_bytes": 5182,
+      "sha256": "99a6f51a676b48677a64ad5353781348a7b1e779cac090f253e61b1d1200eeeb"
+    },
+    "src/prepare_manifests.py": {
+      "size_bytes": 31008,
+      "sha256": "f1b08403c88d3a5f1a96e8d5537c6ac6677de8269cc2b3c4f04cf2edd61223ae"
+    },
+    "src/model_tracks.py": {
+      "size_bytes": 2401,
+      "sha256": "858237cf9df86842596a15dad74896ee44044a081239c6d358291b68aa21cbf9"
+    },
+    "src/calibration.py": {
+      "size_bytes": 4466,
+      "sha256": "0a6830b6fbba0146e76b926c0bd6ee9c2e76d1b8469ae52b0737b50c1248c03c"
+    },
+    "src/train_glaucoma_exp.py": {
+      "size_bytes": 12650,
+      "sha256": "5fa7f19cbad53c3d93ad77a13dd046b1d75d7fb9803196edc839f3c9247e3fdc"
+    },
+    "datasets/manifests/provenance_and_duplicate_decisions.json": {
+      "size_bytes": 9005,
+      "sha256": "57959ba397065c34be68a53189459e4baa08556e7738f1e98da302f803167b33"
+    }
+  }
+}

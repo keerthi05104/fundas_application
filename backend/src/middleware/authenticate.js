@@ -38,7 +38,9 @@ export async function authenticate(req, _res, next) {
       throw new UnauthorizedError('Unable to resolve user roles');
     }
 
-    const roles = (roleRows || []).map((r) => r.role);
+    const activeRoles = (roleRows || []).map((r) => r.role);
+    const roles =
+      activeRoles.length > 0 ? activeRoles : [USER_ROLES.UNAUTHORIZED_USER];
 
     req.user = {
       id: data.user.id,

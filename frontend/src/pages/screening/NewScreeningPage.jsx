@@ -280,14 +280,14 @@ export function NewScreeningPage() {
         title="Unified Retinal Screening & Image Upload"
         subtitle="Select patient, attach to an existing or new screening session, upload fundus image, and run model inference."
         actions={
-          <div className="inline-flex rounded-lg border border-[#D8DEE5] bg-white p-1 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#172F46] px-3 py-1.5 font-medium text-white">
+          <div className="inline-flex rounded-lg border border-[var(--color-border)] bg-white p-1 text-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-[var(--color-primary)] px-3 py-1.5 font-medium text-white">
               <ScanEye className="h-3.5 w-3.5" aria-hidden="true" />
               Single Screening
             </span>
             <Link
               to="/screenings/batch"
-              className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium text-[#667085] transition-colors hover:bg-[#F7F9FA] hover:text-[#1D2939]"
+              className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium text-[var(--color-muted)] transition-colors hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-text-strong)]"
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
               Batch Scanning
@@ -299,17 +299,17 @@ export function NewScreeningPage() {
       {/* Workflow Step Indicator */}
       <ol
         aria-label="Screening workflow progress"
-        className="ui-surface grid grid-cols-1 divide-y divide-[#E8ECF0] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+        className="ui-surface grid grid-cols-1 divide-y divide-[var(--color-border-subtle)] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
       >
         {stepStates.map((step) => (
           <li key={step.number} className="flex items-center gap-2.5 px-4 py-2.5 text-xs">
             <span
               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${
                 step.done
-                  ? 'bg-[#4F817A] text-white'
+                  ? 'bg-[var(--color-positive)] text-white'
                   : step.active
-                    ? 'bg-[#172F46] text-white'
-                    : 'bg-[#E8ECF0] text-[#667085]'
+                    ? 'bg-[var(--color-primary)] text-white'
+                    : 'bg-[var(--color-border-subtle)] text-[var(--color-muted)]'
               }`}
               aria-hidden="true"
             >
@@ -318,8 +318,8 @@ export function NewScreeningPage() {
             <span
               className={
                 step.done || step.active
-                  ? 'font-medium text-[#1D2939]'
-                  : 'text-[#667085]'
+                  ? 'font-medium text-[var(--color-text-strong)]'
+                  : 'text-[var(--color-muted)]'
               }
             >
               {step.label}
@@ -335,11 +335,11 @@ export function NewScreeningPage() {
         <section className="ui-surface space-y-5 p-5 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[#1D2939]">1. Patient &amp; Session</h2>
+              <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">1. Patient &amp; Session</h2>
               <button
                 type="button"
                 onClick={() => setRegisterModalOpen(true)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#426B80] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-secondary)] hover:underline"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 Register Patient
@@ -481,7 +481,7 @@ export function NewScreeningPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Optional screening notes..."
-                className="w-full rounded-[9px] border border-[#D8DEE5] bg-white px-3 py-2 text-xs text-[#1D2939] placeholder:text-[#8A96A3] focus:border-[#426B80] focus:outline-none focus:ring-2 focus:ring-[#D7E3E9]"
+                className="w-full rounded-[9px] border border-[var(--color-border)] bg-white px-3 py-2 text-xs text-[var(--color-text-strong)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-secondary)]/25"
               />
             </div>
           </div>
@@ -490,12 +490,12 @@ export function NewScreeningPage() {
         {/* Upload Dropzone & Quality Verification */}
         <section className="ui-surface space-y-4 p-5 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[#1D2939]">
+            <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
               2. Retinal Fundus Image Upload &amp; Quality Check
             </h2>
             <Link
               to="/screenings/batch"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#426B80] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-secondary)] hover:underline"
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
               Upload multiple images
@@ -516,15 +516,15 @@ export function NewScreeningPage() {
               }}
               className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed p-10 text-center transition-colors ${
                 dragOver
-                  ? 'border-[#426B80] bg-[#EEF3F6]'
-                  : 'border-[#C9D3DC] bg-[#F8F9FA] hover:border-[#426B80]'
+                  ? 'border-[var(--color-secondary)] bg-[var(--color-secondary)]/10'
+                  : 'border-[var(--color-border)] bg-[var(--color-surface-subtle)] hover:border-[var(--color-secondary)]'
               }`}
             >
-              <UploadCloud className="h-8 w-8 text-[#426B80]" aria-hidden="true" />
-              <p className="mt-2.5 text-sm font-medium text-[#1D2939]">
+              <UploadCloud className="h-8 w-8 text-[var(--color-secondary)]" aria-hidden="true" />
+              <p className="mt-2.5 text-sm font-medium text-[var(--color-text-strong)]">
                 Drop retinal fundus image here, or click to browse
               </p>
-              <p className="mt-1 text-xs text-[#667085]">
+              <p className="mt-1 text-xs text-[var(--color-muted)]">
                 Supported formats: JPEG, PNG (minimum 64×64 px, max 15 MB)
               </p>
               <input
@@ -537,7 +537,7 @@ export function NewScreeningPage() {
           ) : (
             <div className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex items-center justify-center overflow-hidden rounded-lg border border-[#D8DEE5] bg-[#101828]">
+                <div className="flex items-center justify-center overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-sidebar)]">
                   <img
                     src={uploadedImage?.signedUrl || localPreviewUrl}
                     alt="Selected fundus preview"
@@ -547,19 +547,19 @@ export function NewScreeningPage() {
 
                 <div className="flex flex-col justify-between space-y-3 text-xs">
                   <div className="space-y-1.5">
-                    <p className="truncate font-semibold text-[#1D2939]">{selectedFile.name}</p>
-                    <p className="tabular-nums text-[#667085]">
+                    <p className="truncate font-semibold text-[var(--color-text-strong)]">{selectedFile.name}</p>
+                    <p className="tabular-nums text-[var(--color-muted)]">
                       Size: {formatFileSize(selectedFile.size)} · Eye:{' '}
                       <span className="capitalize">{eyeSide}</span>
                     </p>
 
                     {uploadedImage && (
-                      <div className="mt-2 space-y-1.5 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-3">
-                        <div className="flex items-center gap-1.5 font-semibold text-[#4F817A]">
+                      <div className="mt-2 space-y-1.5 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-3">
+                        <div className="flex items-center gap-1.5 font-semibold text-[var(--color-positive)]">
                           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                           Stored in Private Bucket
                         </div>
-                        <p className="tabular-nums text-[#344054]">
+                        <p className="tabular-nums text-[var(--color-text)]">
                           Dimensions: {uploadedImage.width_px} × {uploadedImage.height_px} px
                         </p>
                         {qualityMeta && (
@@ -602,10 +602,10 @@ export function NewScreeningPage() {
                   aria-valuenow={uploadProgress}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8ECF0]"
+                  className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-border-subtle)]"
                 >
                   <div
-                    className="h-full bg-[#426B80] transition-all"
+                    className="h-full bg-[var(--color-secondary)] transition-all"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -614,14 +614,14 @@ export function NewScreeningPage() {
           )}
 
           {/* Step 3: Submit Screening & Run AI */}
-          <div className="flex flex-col gap-3 border-t border-[#E8ECF0] pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <label htmlFor="scr-gradcam" className="inline-flex items-center gap-2 text-xs text-[#344054]">
+          <div className="flex flex-col gap-3 border-t border-[var(--color-border-subtle)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <label htmlFor="scr-gradcam" className="inline-flex items-center gap-2 text-xs text-[var(--color-text)]">
               <input
                 id="scr-gradcam"
                 type="checkbox"
                 checked={includeGradcam}
                 onChange={(e) => setIncludeGradcam(e.target.checked)}
-                className="rounded border-[#D8DEE5] accent-[#426B80]"
+                className="rounded border-[var(--color-border)] accent-[var(--color-secondary)]"
               />
               Request Grad-CAM heatmap visualization
             </label>
@@ -658,13 +658,13 @@ export function NewScreeningPage() {
 
       {/* Step 4: Completed Screening Results */}
       {prediction && (
-        <div className="space-y-6 border-t border-[#E8ECF0] pt-6">
+        <div className="space-y-6 border-t border-[var(--color-border-subtle)] pt-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-[#1D2939]">
+              <h2 className="text-lg font-semibold text-[var(--color-text-strong)]">
                 Screening Prediction &amp; Analysis Results
               </h2>
-              <p className="mt-0.5 text-xs text-[#667085]">
+              <p className="mt-0.5 text-xs text-[var(--color-muted)]">
                 Screening Session ID: <span className="font-mono">{screeningSession?.id}</span>
               </p>
             </div>

@@ -4,7 +4,7 @@ import { authorize } from '../../middleware/authorize.js';
 import { createInferenceRateLimiter } from '../../middleware/rate-limiter.js';
 import { validateBody, validateParams } from '../../middleware/validate.js';
 import { recordAuditLog } from '../../middleware/audit-log.js';
-import { CLINICAL_STAFF_ROLES, USER_ROLES } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES } from '../../constants/clinical.js';
 import { asyncHandler } from '../../utils/async-handler.js';
 import { sendCreated, sendSuccess } from '../../utils/api-response.js';
 import { singleUuidParamSchema } from '../../validators/common.js';
@@ -22,7 +22,7 @@ router.use(authenticate);
 
 router.post(
   '/analyze',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   inferenceLimiter,
   validateBody(analyzePredictionSchema),
   asyncHandler(async (req, res) => {
@@ -49,7 +49,7 @@ router.post(
 
 router.get(
   '/:predictionId',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(predictionIdParams),
   asyncHandler(async (req, res) => {
     const prediction = await getPredictionDetail(

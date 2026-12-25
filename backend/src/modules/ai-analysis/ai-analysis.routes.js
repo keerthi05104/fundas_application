@@ -3,7 +3,7 @@ import { authenticate } from '../../middleware/authenticate.js';
 import { authorize } from '../../middleware/authorize.js';
 import { createInferenceRateLimiter } from '../../middleware/rate-limiter.js';
 import { validateBody, validateParams } from '../../middleware/validate.js';
-import { CLINICAL_STAFF_ROLES } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES } from '../../constants/clinical.js';
 import { asyncHandler } from '../../utils/async-handler.js';
 import { sendCreated, sendSuccess } from '../../utils/api-response.js';
 import { singleUuidParamSchema } from '../../validators/common.js';
@@ -25,7 +25,7 @@ router.use(authenticate);
 
 router.post(
   '/',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   limiter,
   validateBody(createAiAnalysisSchema),
   asyncHandler(async (req, res) => {
@@ -39,7 +39,7 @@ router.post(
 
 router.get(
   '/:analysisId',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(analysisIdParams),
   asyncHandler(async (req, res) => {
     const result = await getAiAnalysisDetail(
@@ -52,7 +52,7 @@ router.get(
 
 router.post(
   '/:analysisId/messages',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   limiter,
   validateParams(analysisIdParams),
   validateBody(postAnalysisMessageSchema),

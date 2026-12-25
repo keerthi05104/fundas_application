@@ -3,7 +3,7 @@ import { authenticate } from '../../middleware/authenticate.js';
 import { authorize } from '../../middleware/authorize.js';
 import { validateBody, validateParams, validateQuery } from '../../middleware/validate.js';
 import { recordAuditLog } from '../../middleware/audit-log.js';
-import { CLINICAL_STAFF_ROLES, USER_ROLES } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES } from '../../constants/clinical.js';
 import { asyncHandler } from '../../utils/async-handler.js';
 import { sendCreated, sendPaginated, sendSuccess } from '../../utils/api-response.js';
 import { singleUuidParamSchema } from '../../validators/common.js';
@@ -35,7 +35,7 @@ router.use(authenticate);
 
 router.post(
   '/',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateBody(createScreeningSchema),
   asyncHandler(async (req, res) => {
     const screening = await createScreeningSession(req.supabase, {
@@ -55,7 +55,7 @@ router.post(
 
 router.get(
   '/',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateQuery(listScreeningsQuerySchema),
   asyncHandler(async (req, res) => {
     const { items, total } = await getScreeningSessions(
@@ -73,7 +73,7 @@ router.get(
 
 router.get(
   '/batches',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateQuery(listBatchesQuerySchema),
   asyncHandler(async (req, res) => {
     const { items, total } = await getBatchesList(req.supabase, req.validatedQuery);
@@ -87,7 +87,7 @@ router.get(
 
 router.post(
   '/batches/validate-mapping',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateBody(validateCsvMappingSchema),
   asyncHandler(async (req, res) => {
     const validation = await validateCsvPatientMapping(
@@ -100,7 +100,7 @@ router.post(
 
 router.post(
   '/batches',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateBody(createBatchScreeningSchema),
   asyncHandler(async (req, res) => {
     const batch = await createAndProcessBatchScreening(req.supabase, {
@@ -125,7 +125,7 @@ router.post(
 
 router.post(
   '/batches/:batchId/retry',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(batchIdParams),
   validateBody(retryBatchSchema),
   asyncHandler(async (req, res) => {
@@ -147,7 +147,7 @@ router.post(
 
 router.get(
   '/batches/:batchId',
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(batchIdParams),
   asyncHandler(async (req, res) => {
     const batch = await getBatchScreeningStatus(
@@ -160,7 +160,7 @@ router.get(
 
 router.get(
   '/:screeningId',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(screeningIdParams),
   asyncHandler(async (req, res) => {
     const detail = await getScreeningDetail(
@@ -174,7 +174,7 @@ router.get(
 
 router.get(
   '/:screeningId/predictions',
-  authorize(...CLINICAL_STAFF_ROLES, USER_ROLES.PATIENT),
+  authorize(...SCREENING_ALLOWED_ROLES),
   validateParams(screeningIdParams),
   asyncHandler(async (req, res) => {
     const predictions = await getScreeningPredictions(

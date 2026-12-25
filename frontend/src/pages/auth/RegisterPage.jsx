@@ -45,9 +45,9 @@ export function RegisterPage() {
 
           {completed ? (
             <div className="space-y-3 py-4 text-center">
-              <CheckCircle2 className="mx-auto h-9 w-9 text-[#4F817A]" aria-hidden="true" />
-              <h2 className="text-sm font-semibold text-[#1D2939]">Registration Submitted</h2>
-              <p className="text-xs leading-relaxed text-[#667085]">
+              <CheckCircle2 className="mx-auto h-9 w-9 text-[var(--color-positive)]" aria-hidden="true" />
+              <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">Registration Submitted</h2>
+              <p className="text-xs leading-relaxed text-[var(--color-muted)]">
                 If email verification is enabled on your Supabase project, check your inbox to confirm
                 your email before signing in.
               </p>
@@ -115,15 +115,15 @@ export function RegisterPage() {
             </form>
           )}
 
-          <p className="border-t border-[#E8ECF0] pt-4 text-center text-xs text-[#667085]">
+          <p className="border-t border-[var(--color-border-subtle)] pt-4 text-center text-xs text-[var(--color-muted)]">
             Already registered?{' '}
-            <Link to="/login" className="font-medium text-[#426B80] hover:text-[#172F46] hover:underline">
+            <Link to="/login" className="font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:underline">
               Sign in
             </Link>
           </p>
         </div>
 
-        <p className="text-center text-[11px] leading-relaxed text-[#667085]">
+        <p className="text-center text-[11px] leading-relaxed text-[var(--color-muted)]">
           Role permissions are assigned by an administrator before clinical features become available.
         </p>
     </AuthPageShell>

@@ -196,7 +196,7 @@ export function DoctorReviewPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Queue List */}
         <section className="ui-surface self-start overflow-hidden lg:col-span-4">
-          <div className="border-b border-[#E8ECF0] bg-[#F8F9FA] px-4 py-3 text-xs font-semibold text-[#1D2939]">
+          <div className="border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] px-4 py-3 text-xs font-semibold text-[var(--color-text-strong)]">
             Screenings ({screenings.length})
           </div>
           {loadingQueue ? (
@@ -212,7 +212,7 @@ export function DoctorReviewPage() {
               />
             </div>
           ) : (
-            <div className="max-h-[600px] divide-y divide-[#E8ECF0] overflow-y-auto">
+            <div className="max-h-[600px] divide-y divide-[var(--color-border-subtle)] overflow-y-auto">
               {screenings.map((scr) => {
                 const statusMeta = SCREENING_STATUS_META[scr.status] || {
                   label: scr.status,
@@ -226,17 +226,17 @@ export function DoctorReviewPage() {
                     onClick={() => setSelectedId(scr.id)}
                     className={`w-full px-4 py-3 text-left transition-colors ${
                       isSelected
-                        ? 'border-l-2 border-[#426B80] bg-[#EEF3F6]'
-                        : 'border-l-2 border-transparent hover:bg-[#F8F9FA]'
+                        ? 'border-l-2 border-[var(--color-secondary)] bg-[var(--color-secondary)]/10'
+                        : 'border-l-2 border-transparent hover:bg-[var(--color-surface-subtle)]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-xs font-semibold text-[#1D2939]">
+                      <p className="truncate text-xs font-semibold text-[var(--color-text-strong)]">
                         {scr.patients?.full_name || 'Patient'}
                       </p>
                       <StatusBadge tone={statusMeta.tone}>{statusMeta.label}</StatusBadge>
                     </div>
-                    <p className="mt-1 tabular-nums text-[11px] text-[#667085]">
+                    <p className="mt-1 tabular-nums text-[11px] text-[var(--color-muted)]">
                       {scr.patients?.external_patient_code} · {formatDateTime(scr.screening_date)}
                     </p>
                   </button>
@@ -277,21 +277,21 @@ export function DoctorReviewPage() {
                 onSubmit={handleSubmitReview}
                 className="ui-surface space-y-4 p-5"
               >
-                <div className="border-b border-[#E8ECF0] pb-3">
-                  <h2 className="text-sm font-semibold text-[#1D2939]">
+                <div className="border-b border-[var(--color-border-subtle)] pb-3">
+                  <h2 className="text-sm font-semibold text-[var(--color-text-strong)]">
                     Clinician / Doctor Assessment (Stored Separately from AI Output)
                   </h2>
-                  <p className="mt-0.5 text-xs text-[#667085]">
+                  <p className="mt-0.5 text-xs text-[var(--color-muted)]">
                     Recording your clinical review preserves the original model prediction for audit comparison.
                   </p>
                 </div>
 
                 {savedReviewResult?.aiVsClinicalComparison && (
-                  <div className="rounded-lg border border-[#B7D0CC] bg-[#EEF4F3] p-3 text-xs text-[#1D2939]">
-                    <p className="font-semibold text-[#315651]">
+                  <div className="rounded-lg border border-[var(--color-positive)]/35 bg-[var(--color-positive)]/10 p-3 text-xs text-[var(--color-text-strong)]">
+                    <p className="font-semibold text-[var(--color-positive)]">
                       AI vs. Clinical Review Comparison Recorded
                     </p>
-                    <p className="mt-1 text-[#344054]">
+                    <p className="mt-1 text-[var(--color-text)]">
                       DR Agreement:{' '}
                       <strong>
                         {savedReviewResult.aiVsClinicalComparison.agreesWithAiDr === null
@@ -390,7 +390,7 @@ export function DoctorReviewPage() {
                         setReviewForm((p) => ({ ...p, clinicalFindings: e.target.value }))
                       }
                       placeholder="Document observed clinical signs..."
-                      className="w-full rounded-[9px] border border-[#D8DEE5] bg-white px-3 py-2 text-xs text-[#1D2939] placeholder:text-[#8A96A3] focus:border-[#426B80] focus:outline-none focus:ring-2 focus:ring-[#D7E3E9]"
+                      className="w-full rounded-[9px] border border-[var(--color-border)] bg-white px-3 py-2 text-xs text-[var(--color-text-strong)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-secondary)]/25"
                     />
                   </div>
                   <div>
@@ -405,7 +405,7 @@ export function DoctorReviewPage() {
                         setReviewForm((p) => ({ ...p, clinicalNotes: e.target.value }))
                       }
                       placeholder="Additional clinical comments..."
-                      className="w-full rounded-[9px] border border-[#D8DEE5] bg-white px-3 py-2 text-xs text-[#1D2939] placeholder:text-[#8A96A3] focus:border-[#426B80] focus:outline-none focus:ring-2 focus:ring-[#D7E3E9]"
+                      className="w-full rounded-[9px] border border-[var(--color-border)] bg-white px-3 py-2 text-xs text-[var(--color-text-strong)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-secondary)]/25"
                     />
                   </div>
                 </div>
@@ -430,7 +430,7 @@ export function DoctorReviewPage() {
                   <div className="flex items-end pb-2">
                     <label
                       htmlFor="rev-referral"
-                      className="inline-flex items-center gap-2 text-xs font-medium text-[#344054]"
+                      className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-text)]"
                     >
                       <input
                         id="rev-referral"
@@ -439,14 +439,14 @@ export function DoctorReviewPage() {
                         onChange={(e) =>
                           setReviewForm((p) => ({ ...p, referralConfirmed: e.target.checked }))
                         }
-                        className="rounded border-[#D8DEE5] accent-[#426B80]"
+                        className="rounded border-[var(--color-border)] accent-[var(--color-secondary)]"
                       />
                       Confirm clinical referral
                     </label>
                   </div>
                 </div>
 
-                <div className="flex justify-end border-t border-[#E8ECF0] pt-4">
+                <div className="flex justify-end border-t border-[var(--color-border-subtle)] pt-4">
                   <button
                     type="submit"
                     disabled={savingReview}

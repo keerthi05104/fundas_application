@@ -26,8 +26,8 @@ export function ProtectedRoute({ children, allowedRoles = null }) {
           <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-amber-50 text-amber-700">
             <ShieldAlert className="h-5 w-5" />
           </div>
-          <h2 className="text-base font-semibold text-slate-900">Access Restricted</h2>
-          <p className="mt-1 text-xs text-slate-600">
+          <h2 className="text-base font-semibold text-[var(--color-text-strong)]">Access Restricted</h2>
+          <p className="mt-1 text-xs text-[var(--color-muted)]">
             Your current role ({roles.join(', ') || 'none'}) does not have permission to view this section.
             Required role(s): {allowedRoles.join(', ')}.
           </p>

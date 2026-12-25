@@ -81,12 +81,12 @@ export function AiInsightsPanel({ predictionId, initialAnalysis = null }) {
     <section className="ui-surface space-y-4 p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-2.5">
-          <Bot className="mt-0.5 h-4 w-4 shrink-0 text-[#426B80]" aria-hidden="true" />
+          <Bot className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-secondary)]" aria-hidden="true" />
           <div>
-            <h3 className="text-sm font-semibold text-[#1D2939]">
+            <h3 className="text-sm font-semibold text-[var(--color-text-strong)]">
               AI-Assisted Screening Explanation (LLM)
             </h3>
-            <p className="mt-0.5 text-xs text-[#667085]">
+            <p className="mt-0.5 text-xs text-[var(--color-muted)]">
               Interprets supplied model outputs without altering predictions.
             </p>
           </div>
@@ -124,14 +124,14 @@ export function AiInsightsPanel({ predictionId, initialAnalysis = null }) {
       {error && <ErrorAlert title="AI Insights Request Failed" message={error} />}
 
       {generating && !analysis && (
-        <div className="flex items-center gap-2 rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] px-4 py-3 text-xs text-[#667085]">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#426B80]" aria-hidden="true" />
+        <div className="flex items-center gap-2 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] px-4 py-3 text-xs text-[var(--color-muted)]">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--color-secondary)]" aria-hidden="true" />
           <span>Generating grounded explanation from the supplied prediction outputs...</span>
         </div>
       )}
 
       {!analysis && !generating && !error && (
-        <p className="text-xs text-[#667085]">
+        <p className="text-xs text-[var(--color-muted)]">
           Select an audience perspective and click <strong>Generate Explanation</strong> to produce a
           grounded interpretation of this prediction.
         </p>
@@ -150,14 +150,14 @@ export function AiInsightsPanel({ predictionId, initialAnalysis = null }) {
             </StatusBadge>
           </div>
 
-          <div className="whitespace-pre-wrap rounded-lg border border-[#E8ECF0] bg-[#F8F9FA] p-4 text-xs leading-relaxed text-[#344054]">
+          <div className="whitespace-pre-wrap rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] p-4 text-xs leading-relaxed text-[var(--color-text)]">
             {llmSummary}
           </div>
 
           {/* Evidence References (Future RetinaRAG compatible) */}
           <div className="space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#344054]">
-              <BookOpen className="h-3.5 w-3.5 text-[#426B80]" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text)]">
+              <BookOpen className="h-3.5 w-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
               <span>Evidence References</span>
             </div>
             {evidence.length > 0 ? (
@@ -165,16 +165,16 @@ export function AiInsightsPanel({ predictionId, initialAnalysis = null }) {
                 {evidence.map((ev, idx) => (
                   <div
                     key={ev.id || idx}
-                    className="rounded-lg border border-[#E8ECF0] bg-white p-3 text-xs"
+                    className="rounded-lg border border-[var(--color-border-subtle)] bg-white p-3 text-xs"
                   >
-                    <p className="font-semibold text-[#1D2939]">{ev.source_title || ev.sourceTitle}</p>
-                    <p className="mt-1 text-[#667085]">{ev.excerpt}</p>
+                    <p className="font-semibold text-[var(--color-text-strong)]">{ev.source_title || ev.sourceTitle}</p>
+                    <p className="mt-1 text-[var(--color-muted)]">{ev.excerpt}</p>
                     {(ev.source_url || ev.sourceUrl) && (
                       <a
                         href={ev.source_url || ev.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-block text-[11px] font-medium text-[#426B80] hover:underline"
+                        className="mt-1 inline-block text-[11px] font-medium text-[var(--color-secondary)] hover:underline"
                       >
                         View source
                       </a>
@@ -183,7 +183,7 @@ export function AiInsightsPanel({ predictionId, initialAnalysis = null }) {
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-[#667085]">
+              <p className="text-xs text-[var(--color-muted)]">
                 No external RAG references attached (RetinaRAG is currently {ragStatus}).
               </p>
             )}
@@ -191,18 +191,18 @@ export function AiInsightsPanel({ predictionId, initialAnalysis = null }) {
 
           {/* Follow-up Q&A */}
           {followUpMessages.length > 0 && (
-            <div className="space-y-2 border-t border-[#E8ECF0] pt-3">
-              <p className="text-xs font-semibold text-[#344054]">Follow-up Questions</p>
+            <div className="space-y-2 border-t border-[var(--color-border-subtle)] pt-3">
+              <p className="text-xs font-semibold text-[var(--color-text)]">Follow-up Questions</p>
               {followUpMessages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`rounded-lg p-3 text-xs ${
                     msg.role === 'user'
-                      ? 'bg-[#EEF3F6] text-[#1D2939]'
-                      : 'border border-[#E8ECF0] bg-white text-[#344054]'
+                      ? 'bg-[var(--color-secondary)]/10 text-[var(--color-text-strong)]'
+                      : 'border border-[var(--color-border-subtle)] bg-white text-[var(--color-text)]'
                   }`}
                 >
-                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[#667085]">
+                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted)]">
                     {msg.role === 'user' ? 'Clinician Question' : 'AI Explanation'}
                   </p>
                   <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>

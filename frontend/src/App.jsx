@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { CLINICAL_STAFF_ROLES, USER_ROLES } from './constants/clinical.js';
+import { CLINICAL_STAFF_ROLES, SCREENING_ALLOWED_ROLES, USER_ROLES } from './constants/clinical.js';
 import { ActivePatientProvider } from './context/ActivePatientContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { NotificationProvider } from './context/NotificationContext.jsx';
@@ -8,7 +8,8 @@ import { AppLayout } from './components/layout/AppLayout.jsx';
 import { NotificationStack } from './components/common/NotificationStack.jsx';
 import { LoadingSkeleton } from './components/common/StateFeedback.jsx';
 import { ProtectedRoute } from './routes/ProtectedRoute.jsx';
-
+import './styles/index.css';
+import './styles/theme-premium.css';
 import { LoginPage } from './pages/auth/LoginPage.jsx';
 import { RegisterPage } from './pages/auth/RegisterPage.jsx';
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage.jsx';
@@ -91,7 +92,7 @@ export function App() {
                 <Route
                   path="screenings/new"
                   element={
-                    <ProtectedRoute allowedRoles={CLINICAL_STAFF_ROLES}>
+                    <ProtectedRoute allowedRoles={SCREENING_ALLOWED_ROLES}>
                       <NewScreeningPage />
                     </ProtectedRoute>
                   }
@@ -99,7 +100,7 @@ export function App() {
                 <Route
                   path="screenings/batch"
                   element={
-                    <ProtectedRoute allowedRoles={CLINICAL_STAFF_ROLES}>
+                    <ProtectedRoute allowedRoles={SCREENING_ALLOWED_ROLES}>
                       <BatchScreeningPage />
                     </ProtectedRoute>
                   }

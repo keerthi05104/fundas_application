@@ -15,7 +15,7 @@ export const DR_MODEL_CLASS_NAMES = Object.freeze([
 ]);
 
 export const USER_ROLES = Object.freeze({
-  PATIENT: 'patient',
+  UNAUTHORIZED_USER: 'unauthorized_user',
   CLINICIAN: 'clinician',
   DOCTOR: 'doctor',
   RESEARCHER: 'researcher',
@@ -26,6 +26,11 @@ export const CLINICAL_STAFF_ROLES = Object.freeze([
   USER_ROLES.CLINICIAN,
   USER_ROLES.DOCTOR,
   USER_ROLES.ADMIN,
+]);
+
+export const SCREENING_ALLOWED_ROLES = Object.freeze([
+  ...CLINICAL_STAFF_ROLES,
+  USER_ROLES.UNAUTHORIZED_USER,
 ]);
 
 export const SAFETY_DISCLAIMERS = Object.freeze({

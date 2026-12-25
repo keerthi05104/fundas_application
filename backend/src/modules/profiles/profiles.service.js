@@ -17,9 +17,10 @@ export async function fetchMyProfile(supabase, userId) {
     getUserRoles(supabase, userId),
   ]);
 
+  const activeRoles = roles.map((r) => r.role);
   return {
     ...profile,
-    roles: roles.map((r) => r.role),
+    roles: activeRoles.length > 0 ? activeRoles : [USER_ROLES.UNAUTHORIZED_USER],
   };
 }
 
@@ -43,10 +44,7 @@ export async function recordConsent(supabase, { user, payload, ipAddress, userAg
     // Verify caller has RLS access to this patient before linking any consent record
     const patient = await getPatientById(supabase, payload.patientId);
     const isAdmin = Boolean(user?.roles?.includes(USER_ROLES.ADMIN));
-    const isAuthorizedSubject =
-      isAdmin ||
-      patient.owner_user_id === user.id ||
-      patient.patient_user_id === user.id;
+    const isAuthorizedSubject = isAdmin || patient.owner_user_id === user.id;
 
     if (!isAuthorizedSubject) {
       throw new ForbiddenError('You are not authorized to record consent for this patient');

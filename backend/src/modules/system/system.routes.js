@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { getAiConfig } from '../../config/ai.config.js';
 import { authenticate } from '../../middleware/authenticate.js';
 import { authorize } from '../../middleware/authorize.js';
-import { CLINICAL_STAFF_ROLES } from '../../constants/clinical.js';
+import { SCREENING_ALLOWED_ROLES } from '../../constants/clinical.js';
 import { checkLlmStatus } from '../../integrations/llm/qwen-llm.client.js';
 import { getRagStatus } from '../../integrations/rag/retina-rag.client.js';
 import {
@@ -65,7 +65,7 @@ router.get(
 router.get(
   '/system/dashboard-summary',
   authenticate,
-  authorize(...CLINICAL_STAFF_ROLES),
+  authorize(...SCREENING_ALLOWED_ROLES),
   asyncHandler(async (req, res) => {
     const supabase = req.supabase;
 

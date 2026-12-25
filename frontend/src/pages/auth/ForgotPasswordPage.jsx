@@ -43,8 +43,8 @@ export function ForgotPasswordPage() {
 
           {sent ? (
             <div className="space-y-3 py-3 text-center">
-              <CheckCircle2 className="mx-auto h-9 w-9 text-[#4F817A]" aria-hidden="true" />
-              <p className="text-xs leading-relaxed text-[#344054]">
+              <CheckCircle2 className="mx-auto h-9 w-9 text-[var(--color-positive)]" aria-hidden="true" />
+              <p className="text-xs leading-relaxed text-[var(--color-text)]">
                 If an account exists for <strong>{email}</strong>, a recovery email has been dispatched.
               </p>
               <Link to="/login" className="ui-btn-primary">
@@ -78,8 +78,8 @@ export function ForgotPasswordPage() {
             </form>
           )}
 
-          <p className="border-t border-[#E8ECF0] pt-4 text-center text-xs text-[#667085]">
-            <Link to="/login" className="font-medium text-[#426B80] hover:text-[#172F46] hover:underline">
+          <p className="border-t border-[var(--color-border-subtle)] pt-4 text-center text-xs text-[var(--color-muted)]">
+            <Link to="/login" className="font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:underline">
               Return to Sign In
             </Link>
           </p>

@@ -1,0 +1,27 @@
+{
+  "track": "a",
+  "experiment_name": "track_a_dedicated_glaucoma_effb0",
+  "description": "Standalone binary glaucoma classifier isolated from existing DR model.",
+  "backbone": "efficientnet_b0",
+  "image_size": 384,
+  "candidate_image_sizes": [288, 384],
+  "batch_size": 8,
+  "grad_accum": 4,
+  "effective_batch_size": 32,
+  "amp_fp16": true,
+  "dropout": 0.4,
+  "weight_decay": 0.01,
+  "gl_loss": "sqrt_pos_weight",
+  "loss_ablations": ["sqrt_pos_weight", "full_pos_weight", "focal"],
+  "head_lr": 0.0003,
+  "backbone_lr": 0.0001,
+  "early_stopping_patience": 6,
+  "selection_metric": "0.50 * val_gl_pr_auc + 0.35 * val_gl_roc_auc + 0.15 * val_gl_f1",
+  "exclude_patient_G_mismatch_review": true,
+  "calibration": {
+    "methods": ["temperature_scaling", "platt_scaling"],
+    "fit_split": "val_only"
+  },
+  "seed": 42,
+  "status": "prepared_awaiting_datasets_and_approval"
+}

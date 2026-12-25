@@ -75,7 +75,7 @@ export function AssistantPage() {
     const isStaffOrResearch = roles.some((r) =>
       ['clinician', 'doctor', 'admin', 'researcher'].includes(r)
     );
-    if (!isStaffOrResearch && roles.includes('patient')) return 'patient';
+    if (!isStaffOrResearch && roles.includes('unauthorized_user')) return 'patient';
     return 'clinician';
   }, [roles]);
 
@@ -341,8 +341,8 @@ export function AssistantPage() {
   const starterPrompts = screeningContext ? SCREENING_STARTER_PROMPTS : GENERAL_STARTER_PROMPTS;
 
   const SidebarBody = (
-    <div className="flex h-full flex-col border-r border-[#E8ECF0] bg-white">
-      <div className="space-y-2.5 border-b border-[#E8ECF0] p-3.5">
+    <div className="flex h-full flex-col border-r border-[var(--color-border-subtle)] bg-white">
+      <div className="space-y-2.5 border-b border-[var(--color-border-subtle)] p-3.5">
         <button
           type="button"
           onClick={() => {
@@ -361,7 +361,7 @@ export function AssistantPage() {
         </button>
 
         {!activeConversation && (
-          <div className="flex items-center justify-between gap-2 text-[11px] text-[#667085]">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--color-muted)]">
             <label htmlFor="assistant-audience" className="font-medium">
               Tone
             </label>
@@ -385,7 +385,7 @@ export function AssistantPage() {
             <LoadingSkeleton rows={4} />
           </div>
         ) : conversations.length === 0 ? (
-          <div className="px-3 py-8 text-center text-xs text-[#8A96A3]">
+          <div className="px-3 py-8 text-center text-xs text-[var(--color-muted)]">
             No conversations yet. Start asking a question to build history.
           </div>
         ) : (
@@ -405,19 +405,19 @@ export function AssistantPage() {
                 }}
                 className={`group flex cursor-pointer items-start justify-between gap-2 rounded-lg border px-3 py-2.5 text-left transition-colors ${
                   isActive
-                    ? 'border-[#C9D3DC] bg-[#EEF3F6] text-[#172F46]'
-                    : 'border-transparent text-[#344054] hover:bg-[#F8F9FA]'
+                    ? 'border-[var(--color-border)] bg-[var(--color-secondary)]/10 text-[var(--color-primary)]'
+                    : 'border-transparent text-[var(--color-text)] hover:bg-[var(--color-surface-subtle)]'
                 }`}
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-medium">{conv.title}</p>
                   <div className="mt-1 flex items-center gap-1.5">
                     {conv.screening_session_id && (
-                      <span className="rounded border border-[#D3DFE6] bg-white px-1.5 py-0.5 text-[10px] font-medium text-[#426B80]">
+                      <span className="rounded border border-[var(--color-secondary)]/25 bg-white px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-secondary)]">
                         Screening
                       </span>
                     )}
-                    <span className="text-[10px] text-[#8A96A3]">
+                    <span className="text-[10px] text-[var(--color-muted)]">
                       {formatRelativeTime(conv.last_message_at || conv.created_at)}
                     </span>
                   </div>
@@ -426,7 +426,7 @@ export function AssistantPage() {
                   type="button"
                   aria-label={`Delete conversation ${conv.title}`}
                   onClick={(e) => handleDeleteConversation(e, conv.id)}
-                  className="rounded p-1 text-[#8A96A3] opacity-0 transition hover:bg-rose-50 hover:text-rose-700 group-hover:opacity-100 focus:opacity-100"
+                  className="rounded p-1 text-[var(--color-muted)] opacity-0 transition hover:bg-rose-50 hover:text-[var(--color-danger)] group-hover:opacity-100 focus:opacity-100"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -441,24 +441,24 @@ export function AssistantPage() {
   return (
     <div className="ui-surface flex h-[calc(100vh-8.5rem)] min-h-[540px] flex-col overflow-hidden">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8ECF0] bg-[#F8F9FA] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] bg-[var(--color-surface-subtle)] px-4 py-3">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
             aria-label="Open conversation history"
-            className="rounded-lg border border-[#D8DEE5] bg-white p-1.5 text-[#344054] hover:bg-[#F2F4F6] md:hidden"
+            className="rounded-lg border border-[var(--color-border)] bg-white p-1.5 text-[var(--color-text)] hover:bg-[var(--color-bg)] md:hidden"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
           </button>
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#426B80] text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-secondary)] text-white">
             <Bot className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-sm font-semibold text-[#1D2939]">
+            <h1 className="text-sm font-semibold text-[var(--color-text-strong)]">
               {activeConversation?.title || 'AI Screening Assistant'}
             </h1>
-            <p className="text-[11px] text-[#667085]">
+            <p className="text-[11px] text-[var(--color-muted)]">
               Powered by Qwen2.5-3B via Ollama · Educational &amp; screening explanation support only
             </p>
           </div>
@@ -488,16 +488,16 @@ export function AssistantPage() {
         {historyOpen && (
           <div className="fixed inset-0 z-40 flex md:hidden" role="dialog" aria-modal="true">
             <div
-              className="fixed inset-0 bg-[#101828]/40"
+              className="fixed inset-0 bg-[var(--color-sidebar)]/50"
               onClick={() => setHistoryOpen(false)}
               aria-hidden="true"
             />
-            <div className="relative z-10 h-full w-72 max-w-[85vw] border-r border-[#D8DEE5] bg-white shadow-md">
+            <div className="relative z-10 h-full w-72 max-w-[85vw] border-r border-[var(--color-border)] bg-white shadow-md">
               <button
                 type="button"
                 onClick={() => setHistoryOpen(false)}
                 aria-label="Close history"
-                className="absolute right-2 top-2 z-20 rounded p-1 text-[#667085] hover:bg-[#F2F4F6]"
+                className="absolute right-2 top-2 z-20 rounded p-1 text-[var(--color-muted)] hover:bg-[var(--color-bg)]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -507,7 +507,7 @@ export function AssistantPage() {
         )}
 
         {/* Chat Area */}
-        <div className="flex min-w-0 flex-1 flex-col bg-[#F2F4F6]">
+        <div className="flex min-w-0 flex-1 flex-col bg-[var(--color-bg)]">
           {/* Safety Notice & Screening Context Banner */}
           {isDemoMode && (
             <div className="p-4 pb-0">
@@ -519,15 +519,15 @@ export function AssistantPage() {
           )}
 
           {screeningContext && (
-            <div className="border-b border-[#D3DFE6] bg-[#EEF3F6] px-4 py-2.5 text-xs text-[#1D2939]">
+            <div className="border-b border-[var(--color-secondary)]/25 bg-[var(--color-secondary)]/10 px-4 py-2.5 text-xs text-[var(--color-text-strong)]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-medium">
-                  <MessageSquareText className="h-3.5 w-3.5 text-[#426B80]" aria-hidden="true" />
+                  <MessageSquareText className="h-3.5 w-3.5 text-[var(--color-secondary)]" aria-hidden="true" />
                   <span>
                     Linked Screening:{' '}
                     <span className="font-mono">{screeningContext.screeningId.slice(0, 8)}</span>
                   </span>
-                  <span className="text-[11px] font-normal text-[#667085]">
+                  <span className="text-[11px] font-normal text-[var(--color-muted)]">
                     ({screeningContext.predictionCount} model prediction
                     {screeningContext.predictionCount === 1 ? '' : 's'} — read-only context)
                   </span>
@@ -535,7 +535,7 @@ export function AssistantPage() {
                 <div className="flex items-center gap-3">
                   <Link
                     to={`/screenings/${screeningContext.screeningId}`}
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#426B80] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--color-secondary)] hover:underline"
                   >
                     View Screening
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -543,7 +543,7 @@ export function AssistantPage() {
                   <button
                     type="button"
                     onClick={() => setShowContextDetails((v) => !v)}
-                    className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#344054] hover:text-[#1D2939]"
+                    className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[var(--color-text)] hover:text-[var(--color-text-strong)]"
                   >
                     {showContextDetails ? 'Hide' : 'Details'}
                     {showContextDetails ? (
@@ -558,16 +558,16 @@ export function AssistantPage() {
               {showContextDetails && (
                 <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {screeningContext.predictions.length === 0 ? (
-                    <p className="text-[11px] text-[#667085]">
+                    <p className="text-[11px] text-[var(--color-muted)]">
                       No retinal model predictions have been completed for this session yet. You can still ask general educational questions.
                     </p>
                   ) : (
                     screeningContext.predictions.map((pred) => (
                       <div
                         key={pred.predictionId}
-                        className="space-y-0.5 rounded-lg border border-[#D3DFE6] bg-white px-3 py-2 text-[11px] text-[#344054]"
+                        className="space-y-0.5 rounded-lg border border-[var(--color-secondary)]/25 bg-white px-3 py-2 text-[11px] text-[var(--color-text)]"
                       >
-                        <p className="font-semibold capitalize text-[#1D2939]">
+                        <p className="font-semibold capitalize text-[var(--color-text-strong)]">
                           {pred.eyeSide || 'Eye'} Eye — Model Output
                         </p>
                         <p>
@@ -605,16 +605,16 @@ export function AssistantPage() {
               <LoadingSkeleton rows={5} />
             ) : messages.length === 0 && !sending ? (
               <div className="mx-auto flex max-w-2xl flex-col items-center justify-center space-y-5 py-8 text-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#172F46] text-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--color-primary)] text-white">
                   <Bot className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="space-y-1.5">
-                  <h2 className="text-base font-semibold text-[#1D2939]">
+                  <h2 className="text-base font-semibold text-[var(--color-text-strong)]">
                     {screeningContext
                       ? 'Ask about this retinal screening'
                       : 'How can I help explain retinal screening today?'}
                   </h2>
-                  <p className="max-w-lg text-xs leading-relaxed text-[#667085]">
+                  <p className="max-w-lg text-xs leading-relaxed text-[var(--color-muted)]">
                     {screeningContext
                       ? 'Questions are grounded strictly in the authoritative screening output fetched from the database. No patient-identifying information is sent to the model.'
                       : 'Ask educational questions about diabetic retinopathy, glaucoma, model probabilities, or uncertainty — or open this assistant from a specific screening result.'}
@@ -628,7 +628,7 @@ export function AssistantPage() {
                       type="button"
                       disabled={isDemoMode || sending}
                       onClick={() => submitPrompt(prompt)}
-                      className="rounded-lg border border-[#D8DEE5] bg-white px-3.5 py-3 text-xs text-[#344054] transition-colors hover:border-[#426B80] hover:bg-[#F8F9FA] disabled:opacity-50"
+                      className="rounded-lg border border-[var(--color-border)] bg-white px-3.5 py-3 text-xs text-[var(--color-text)] transition-colors hover:border-[var(--color-secondary)] hover:bg-[var(--color-surface-subtle)] disabled:opacity-50"
                     >
                       {prompt}
                     </button>
@@ -645,7 +645,7 @@ export function AssistantPage() {
                       className={`flex items-start gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
                     >
                       {!isUser && (
-                        <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#426B80] text-white">
+                        <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-secondary)] text-white">
                           <Bot className="h-4 w-4" aria-hidden="true" />
                         </div>
                       )}
@@ -653,14 +653,14 @@ export function AssistantPage() {
                       <div
                         className={`max-w-[85%] rounded-[10px] px-4 py-3 text-xs leading-relaxed ${
                           isUser
-                            ? 'bg-[#172F46] text-white'
-                            : 'border border-[#D8DEE5] bg-white text-[#344054]'
+                            ? 'bg-[var(--color-primary)] text-white'
+                            : 'border border-[var(--color-border)] bg-white text-[var(--color-text)]'
                         }`}
                       >
                         <p className="whitespace-pre-wrap break-words">{msg.content}</p>
                         <div
                           className={`mt-2 flex flex-wrap items-center gap-2 text-[10px] ${
-                            isUser ? 'text-slate-300' : 'text-[#8A96A3]'
+                            isUser ? 'text-white/75' : 'text-[var(--color-muted)]'
                           }`}
                         >
                           <span>{formatDateTime(msg.created_at)}</span>
@@ -672,7 +672,7 @@ export function AssistantPage() {
                       </div>
 
                       {isUser && (
-                        <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E8ECF0] text-[#344054]">
+                        <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-border-subtle)] text-[var(--color-text)]">
                           <User className="h-4 w-4" aria-hidden="true" />
                         </div>
                       )}
@@ -682,18 +682,18 @@ export function AssistantPage() {
 
                 {sending && (
                   <div className="flex items-start justify-start gap-3">
-                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#426B80] text-white">
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-secondary)] text-white">
                       <Bot className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    <div className="max-w-[85%] rounded-[10px] border border-[#D3DFE6] bg-white px-4 py-3 text-xs leading-relaxed text-[#344054]">
+                    <div className="max-w-[85%] rounded-[10px] border border-[var(--color-secondary)]/25 bg-white px-4 py-3 text-xs leading-relaxed text-[var(--color-text)]">
                       {streamingText ? (
                         <p className="whitespace-pre-wrap break-words">
                           {streamingText}
-                          <span className="ml-0.5 inline-block h-3.5 w-1 bg-[#426B80] align-middle" />
+                          <span className="ml-0.5 inline-block h-3.5 w-1 bg-[var(--color-secondary)] align-middle" />
                         </p>
                       ) : (
-                        <div className="flex items-center gap-2 text-[#667085]">
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#426B80]" aria-hidden="true" />
+                        <div className="flex items-center gap-2 text-[var(--color-muted)]">
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--color-secondary)]" aria-hidden="true" />
                           <span>Generating response...</span>
                         </div>
                       )}
@@ -729,7 +729,7 @@ export function AssistantPage() {
           )}
 
           {/* Composer */}
-          <div className="border-t border-[#E8ECF0] bg-white px-4 py-3">
+          <div className="border-t border-[var(--color-border-subtle)] bg-white px-4 py-3">
             <form onSubmit={handleFormSubmit} className="mx-auto max-w-3xl space-y-2">
               <div className="flex items-end gap-2">
                 <label htmlFor="assistant-composer" className="sr-only">
@@ -750,7 +750,7 @@ export function AssistantPage() {
                         ? 'Ask about this screening result, probabilities, or uncertainty...'
                         : 'Ask a question about diabetic retinopathy, glaucoma, or screening...'
                   }
-                  className="flex-1 resize-none rounded-[9px] border border-[#D8DEE5] bg-white px-3.5 py-2.5 text-xs text-[#1D2939] placeholder:text-[#8A96A3] focus:border-[#426B80] focus:outline-none focus:ring-2 focus:ring-[#D7E3E9] disabled:bg-[#F8F9FA]"
+                  className="flex-1 resize-none rounded-[9px] border border-[var(--color-border)] bg-white px-3.5 py-2.5 text-xs text-[var(--color-text-strong)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-secondary)]/25 disabled:bg-[var(--color-surface-subtle)]"
                 />
 
                 {sending ? (
@@ -774,9 +774,9 @@ export function AssistantPage() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#8A96A3]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-[var(--color-muted)]">
                 <span className="inline-flex items-center gap-1">
-                  <ShieldAlert className="h-3 w-3 text-[#8A96A3]" aria-hidden="true" />
+                  <ShieldAlert className="h-3 w-3 text-[var(--color-muted)]" aria-hidden="true" />
                   Educational screening support only — not a medical diagnosis or treatment recommendation.
                 </span>
                 <span className="tabular-nums">

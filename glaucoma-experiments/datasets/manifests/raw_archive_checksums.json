@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-22",
+  "archives": [
+    {
+      "dataset": "ODIR-5K",
+      "path": "C:\\Users\\Keerthi K\\Documents\\linkedin-project\\testing\\fundas\\Retinal_Disease_Detection\\dataset\\ODIR\\download\\ocular-disease-recognition-odir5k.zip",
+      "size_bytes": 1742372148,
+      "sha256": "5f65f0ececf05c4850a311e1ae8ddf9af0718b607ecf0da82e4b35f95952493f",
+      "preserved_read_only": true
+    },
+    {
+      "dataset": "APTOS-2019",
+      "path": "C:\\Users\\Keerthi K\\Documents\\linkedin-project\\testing\\fundas\\Retinal_Disease_Detection\\dataset\\APTOS\\aptos2019.zip",
+      "size_bytes": 8602506535,
+      "sha256": "ffdf1300357080f0d493d2bdb2857511fedd827e6ee4021a8c4966459ac874dc",
+      "preserved_read_only": true
+    }
+  ],
+  "pending_downloads": [
+    "REFUGE (datasets/raw/REFUGE)",
+    "DRISHTI-GS (datasets/raw/DRISHTI-GS)"
+  ]
+}
